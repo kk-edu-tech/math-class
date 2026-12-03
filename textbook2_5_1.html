@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中学2年 数学｜5章 1節「三角形」演習問題シート</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-mid: #2563eb;
+    --primary-light: #eff6ff;
+    --secondary: #0f766e;
+    --secondary-light: #f0fdfa;
+    --accent: #b45309;
+    --accent-light: #fffbeb;
+    --danger: #b91c1c;
+    --text: #1f2937;
+    --text-muted: #4b5563;
+    --border: #d1d5db;
+    --bg: #f8fafc;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.75;
+    color: var(--text);
+    background-color: var(--bg);
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 2rem 2.25rem;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  }
+  header {
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 1.1rem;
+    margin-bottom: 1.75rem;
+  }
+  header .badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 0.45rem;
+  }
+  header h1 {
+    margin: 0.2rem 0;
+    font-size: 1.65rem;
+    color: var(--primary);
+  }
+  header p {
+    margin: 0.25rem 0 0 0;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+  }
+  nav.toc {
+    background: var(--primary-light);
+    border: 1px solid #bfdbfe;
+    padding: 1.25rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2.25rem;
+  }
+  nav.toc h2 {
+    margin: 0 0 0.75rem 0;
+    font-size: 1.1rem;
+    color: var(--primary);
+    border-bottom: 1px solid #bfdbfe;
+    padding-bottom: 0.4rem;
+  }
+  nav.toc ul {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  nav.toc li a {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.35rem 0.55rem;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    transition: background-color 0.15s;
+  }
+  nav.toc li a:hover {
+    background-color: #dbeafe;
+    color: var(--primary);
+  }
+  .toc-badge {
+    display: inline-block;
+    min-width: 7.4rem;
+    text-align: center;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: bold;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .toc-page {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .goal-banner {
+    background: linear-gradient(90deg, var(--primary), var(--primary-mid));
+    color: #fff;
+    padding: 0.75rem 1.15rem;
+    border-radius: 6px;
+    margin-top: 2.75rem;
+    margin-bottom: 1.25rem;
+    scroll-margin-top: 1.25rem;
+  }
+  .goal-banner .goal-meta {
+    font-size: 0.82rem;
+    font-weight: bold;
+    opacity: 0.92;
+    display: block;
+  }
+  .goal-banner h2 {
+    margin: 0.15rem 0 0 0;
+    font-size: 1.22rem;
+  }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.4rem;
+    background: #fff;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 0.8rem;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 0.5rem;
+  }
+  .tag {
+    background: var(--primary);
+    color: #fff;
+    font-weight: bold;
+    font-size: 0.88rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 4px;
+  }
+  .tag.task {
+    background: var(--danger);
+  }
+  .ref-info {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .back-to-top {
+    margin-left: auto;
+    font-size: 0.82rem;
+    color: var(--primary);
+    text-decoration: none;
+  }
+  .back-to-top:hover {
+    text-decoration: underline;
+  }
+  .problem-text {
+    font-weight: bold;
+    margin-bottom: 0.75rem;
+  }
+  .figure-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 0.75rem 0 1rem 0;
+  }
+  .figure-box {
+    text-align: center;
+  }
+  .figure-caption {
+    font-size: 0.84rem;
+    font-weight: bold;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+  }
+  svg.geom {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  svg.geom text {
+    font-family: "Times New Roman", "Hiragino Kaku Gothic ProN", serif;
+    font-size: 15px;
+    font-weight: bold;
+    fill: #111827;
+  }
+  svg.geom text.deg {
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    font-size: 13px;
+    fill: #1d4ed8;
+  }
+  svg.geom text.len {
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    font-size: 13px;
+    fill: #0f766e;
+  }
+  details {
+    margin-top: 0.7rem;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  details.hint {
+    background: var(--accent-light);
+    border: 1px solid #fcd34d;
+  }
+  details.hint summary {
+    background: #fef3c7;
+    color: var(--accent);
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+  }
+  details.answer {
+    background: var(--secondary-light);
+    border: 1px solid #99f6e4;
+  }
+  details.answer summary {
+    background: #ccfbf1;
+    color: var(--secondary);
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+  }
+  .details-body {
+    padding: 0.95rem 1.2rem;
+  }
+  .proof-box {
+    background: #ffffff;
+    border-left: 4px solid var(--secondary);
+    padding: 0.8rem 1rem;
+    margin: 0.45rem 0;
+    border-radius: 0 4px 4px 0;
+  }
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.84rem;
+  }
+  @media print {
+    body { background: #fff; }
+    .container { box-shadow: none; margin: 0; padding: 0; }
+    details { display: block; }
+    .back-to-top { display: none; }
+  }
+</style>
+</head>
+<body id="top">
+<div class="container">
+  <header>
+    <span class="badge">中学校 2年 数学 ｜ 5章 図形の性質と証明（1節 三角形）</span>
+    <h1>1節「三角形」演習問題シート</h1>
+    <p>1節「三角形 ①〜⑥」の学習のめあてと教科書問題（P131〜P142）に対応した演習問題集（課題①〜課題⑩）です。</p>
+  </header>
+
+  <nav class="toc">
+    <h2>1節 三角形 ①〜⑥ 目次</h2>
+    <ul>
+      <li><a href="#sec1"><span class="toc-badge">1節 三角形 ①</span><span>証明を通して、二等辺三角形の性質を理解しよう（課題①・課題②）</span><span class="toc-page">P131〜P133</span></a></li>
+      <li><a href="#sec2"><span class="toc-badge">1節 三角形 ②</span><span>2つの角が等しい三角形は、どんな三角形になるか考えよう（課題③・課題④）</span><span class="toc-page">P134〜P135</span></a></li>
+      <li><a href="#sec3"><span class="toc-badge">1節 三角形 ③</span><span>仮定と結論を入れ替えたことがらについて考えよう（課題⑤）</span><span class="toc-page">P136・P139</span></a></li>
+      <li><a href="#sec4"><span class="toc-badge">1節 三角形 ④</span><span>正三角形について学ぼう（課題⑥・課題⑦）</span><span class="toc-page">P137〜P138</span></a></li>
+      <li><a href="#sec5"><span class="toc-badge">1節 三角形 ⑤</span><span>2つの直角三角形は、どんな時に合同になるか考えよう（課題⑧）</span><span class="toc-page">P139〜P140</span></a></li>
+      <li><a href="#sec6"><span class="toc-badge">1節 三角形 ⑥</span><span>図形の性質の証明に、直角三角形の合同条件を使ってみよう（課題⑨・課題⑩）</span><span class="toc-page">P141〜P142</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== 1節 三角形 ① ==================== -->
+  <div class="goal-banner" id="sec1">
+    <span class="goal-meta">1節 三角形 ①</span>
+    <h2>証明を通して、二等辺三角形の性質を理解しよう</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題①</span>
+      <span class="ref-info">定理①（底角）・定理②（頂角の二等分線）の証明（教科書 P132 問1）</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      AB＝AC である二等辺三角形ABCで、頂角∠Aの二等分線と底辺BCとの交点をDとするとき、次のことがらを証明しなさい。<br>
+      (1) 2つの底角は等しい（∠B＝∠C）<br>
+      (2) 頂角の二等分線は底辺を垂直に2等分する（AD⊥BC かつ BD＝CD）
+    </div>
+    <div class="figure-container">
+      <div class="figure-box">
+        <svg class="geom" width="220" height="155" viewBox="0 0 220 155">
+          <polygon points="110,20 38,130 182,130" fill="none" stroke="#111827" stroke-width="2"/>
+          <line x1="110" y1="20" x2="110" y2="130" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3"/>
+          <line x1="69" y1="72" x2="79" y2="78" stroke="#0f766e" stroke-width="1.8"/>
+          <line x1="151" y1="72" x2="141" y2="78" stroke="#0f766e" stroke-width="1.8"/>
+          <text x="105" y="15">A</text>
+          <text x="22" y="136">B</text>
+          <text x="105" y="148">D</text>
+          <text x="188" y="136">C</text>
+        </svg>
+        <div class="figure-caption">仮定：AB＝AC, ∠BAD＝∠CAD</div>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        頂角の二等分線 AD によって分けられた左右の三角形 <strong>△ABD と △ACD</strong> に注目します。<br>
+        ・根拠①：仮定より <strong>AB＝AC</strong><br>
+        ・根拠②：角の二等分線より <strong>∠BAD＝∠CAD</strong><br>
+        ・根拠③：共通な辺より <strong>AD＝AD</strong><br>
+        合同条件「2組の辺とその間の角がそれぞれ等しい」から合同を示しましょう。
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・証明を見る</summary>
+      <div class="details-body">
+        <div class="proof-box">
+          <strong>【証明】</strong><br>
+          △ABD と △ACD において、<br>
+          仮定より、AB＝AC ……①、∠BAD＝∠CAD ……②<br>
+          共通な辺より、AD＝AD ……③<br>
+          ①、②、③から、2組の辺とその間の角がそれぞれ等しいので、△ABD ≡ △ACD<br>
+          <strong>(1)</strong> 合同な図形の対応する角は等しいので、<strong>∠B＝∠C</strong>（定理①）<br>
+          <strong>(2)</strong> 対応する辺・角より、BD＝CD ……④、∠ADB＝∠ADC ……⑤<br>
+          また、一直線の角より ∠ADB＋∠ADC＝180° ……⑥<br>
+          ⑤、⑥から、∠ADB＝90° となり、<strong>AD⊥BC かつ BD＝CD</strong>（定理②）
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題②</span>
+      <span class="ref-info">二等辺三角形の底角の性質を使った計算（教科書 P133 問2）</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      下の図の二等辺三角形ABC（AB＝AC）で、∠x, ∠y の大きさをそれぞれ求めなさい。
+    </div>
+    <div class="figure-container">
+      <div class="figure-box">
+        <svg class="geom" width="200" height="150" viewBox="0 0 200 150">
+          <polygon points="100,20 35,125 165,125" fill="none" stroke="#111827" stroke-width="2"/>
+          <text class="deg" x="88" y="52">40°</text>
+          <text class="deg" x="50" y="118">x</text>
+          <text x="95" y="15">A</text>
+          <text x="20" y="132">B</text>
+          <text x="170" y="132">C</text>
+        </svg>
+        <div class="figure-caption">(1) AB＝AC, ∠A＝40°</div>
+      </div>
+      <div class="figure-box">
+        <svg class="geom" width="210" height="150" viewBox="0 0 210 150">
+          <line x1="20" y1="125" x2="195" y2="125" stroke="#111827" stroke-width="1.8"/>
+          <polygon points="95,25 35,125 155,125" fill="none" stroke="#111827" stroke-width="2"/>
+          <text class="deg" x="50" y="118">52°</text>
+          <text class="deg" x="160" y="115">y</text>
+          <text x="90" y="18">A</text>
+          <text x="20" y="142">B</text>
+          <text x="150" y="142">C</text>
+          <text x="195" y="142">D</text>
+        </svg>
+        <div class="figure-caption">(2) AB＝AC, ∠B＝52°</div>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        定理①「二等辺三角形の2つの底角は等しい」を使います。(1)は ∠B＝∠C＝∠x、(2)は ∠ACB＝∠B＝52° です。
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・解説を見る</summary>
+      <div class="details-body">
+        <strong>(1) ∠x＝70°</strong>（(180°－40°)÷2＝70°）<br>
+        <strong>(2) ∠y＝128°</strong>（∠ACB＝∠B＝52° より、∠y＝180°－52°＝128°）
+      </div>
+    </details>
+  </div>
+
+  <!-- ==================== 1節 三角形 ② ==================== -->
+  <div class="goal-banner" id="sec2">
+    <span class="goal-meta">1節 三角形 ②</span>
+    <h2>2つの角が等しい三角形は、どんな三角形になるか考えよう</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題③</span>
+      <span class="ref-info">二等辺三角形になるための条件の証明（教科書 P134）</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      △ABC で、∠B＝∠C ならば、AB＝AC であることを証明しなさい。
+    </div>
+    <div class="figure-container">
+      <div class="figure-box">
+        <svg class="geom" width="220" height="155" viewBox="0 0 220 155">
+          <polygon points="110,20 38,130 182,130" fill="none" stroke="#111827" stroke-width="2"/>
+          <line x1="110" y1="20" x2="110" y2="130" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3"/>
+          <path d="M 56,130 A 18,18 0 0,0 48,115" fill="none" stroke="#b91c1c" stroke-width="1.8"/>
+          <path d="M 164,130 A 18,18 0 0,1 172,115" fill="none" stroke="#b91c1c" stroke-width="1.8"/>
+          <text x="105" y="15">A</text>
+          <text x="22" y="136">B</text>
+          <text x="105" y="148">D</text>
+          <text x="188" y="136">C</text>
+        </svg>
+        <div class="figure-caption">仮定：∠B＝∠C, ∠BAD＝∠CAD → 結論：AB＝AC</div>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        頂角 ∠A の二等分線をひき、底辺 BC との交点を D とします。<br>
+        ・根拠①：仮定より <strong>∠B＝∠C</strong><br>
+        ・根拠②：角の二等分線より <strong>∠BAD＝∠CAD</strong><br>
+        ・三角形の内角の和（180°）から、残りの角 <strong>∠ADB＝∠ADC</strong> がいえます。<br>
+        ・根拠③：共通な辺より <strong>AD＝AD</strong><br>
+        「1組の辺とその両端の角がそれぞれ等しい」を使います。
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・証明を見る</summary>
+      <div class="details-body">
+        <div class="proof-box">
+          <strong>【証明】</strong><br>
+          ∠A の二等分線をひき、辺 BC との交点を D とする。<br>
+          △ABD と △ACD において、<br>
+          仮定より、∠B＝∠C ……①、∠BAD＝∠CAD ……②<br>
+          三角形の内角の和は 180° であるから、①、②より ∠ADB＝∠ADC ……③<br>
+          共通な辺より、AD＝AD ……④<br>
+          ②、③、④から、1組の辺とその両端の角がそれぞれ等しいので、△ABD ≡ △ACD<br>
+          合同な図形の対応する辺は等しいので、<strong>AB＝AC</strong>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題④</span>
+      <span class="ref-info">「2つの角が等しい三角形は二等辺三角形である」の利用（教科書 P135 練習問題2）</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      ∠A＝36°, AB＝AC の二等辺三角形ABCで、∠Bの二等分線と辺ACとの交点をDとするとき、△BCD と △DAB はそれぞれ二等辺三角形であることを証明しなさい。
+    </div>
+    <div class="figure-container">
+      <div class="figure-box">
+        <svg class="geom" width="200" height="175" viewBox="0 0 200 175">
+          <polygon points="100,15 45,155 155,155" fill="none" stroke="#111827" stroke-width="2"/>
+          <line x1="45" y1="155" x2="134" y2="102" stroke="#2563eb" stroke-width="1.8"/>
+          <text class="deg" x="88" y="45">36°</text>
+          <text x="95" y="12">A</text>
+          <text x="30" y="162">B</text>
+          <text x="160" y="162">C</text>
+          <text x="142" y="103">D</text>
+        </svg>
+        <div class="figure-caption">∠A＝36°, AB＝AC, ∠ABD＝∠CBD</div>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        図の中の角の大きさをすべて計算します。∠B＝∠C＝(180°－36°)÷2＝72°、∠ABD＝∠CBD＝36° となるので、それぞれの三角形で等しい2つの角が見つかります。
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・証明を見る</summary>
+      <div class="details-body">
+        <div class="proof-box">
+          <strong>【証明】</strong><br>
+          △ABC で AB＝AC, ∠A＝36° より、∠ABC＝∠C＝(180°－36°)÷2＝72°<br>
+          BD は ∠ABC の二等分線だから、∠ABD＝∠CBD＝72°÷2＝36° ……①<br>
+          △BCD の内角の和より、∠BDC＝180°－(36°＋72°)＝72°<br>
+          よって ∠BDC＝∠C＝72° となり、2つの角が等しいので <strong>△BCD は二等辺三角形である</strong>。<br>
+          また、①より ∠ABD＝∠A＝36° となり、2つの角が等しいので <strong>△DAB も二等辺三角形である</strong>。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ==================== 1節 三角形 ③ ==================== -->
+  <div class="goal-banner" id="sec3">
+    <span class="goal-meta">1節 三角形 ③</span>
+    <h2>仮定と結論を入れ替えたことがらについて考えよう</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題⑤</span>
+      <span class="ref-info">ことがらの「逆」と「反例」（教科書 P136・P139 練習問題1）</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      次の (1)〜(4) のことがらの「逆」をいいなさい。また、それが正しければ「正しい」と答え、正しくなければ「正しくない」と答えて反例を1つあげなさい。<br>
+      (1) △ABC で、∠C＝90° ならば、∠A＋∠B＝90° である。（P136 問1(1)）<br>
+      (2) 自然数 a, b について、a, b がともに偶数ならば、a＋b は偶数である。（P136 問1(2)）<br>
+      (3) 2つの三角形が合同ならば、その2つの三角形の面積は等しい。（P136 問2(2)）<br>
+      (4) x＝2, y＝3 ならば、xy＝6 である。（P139 練習問題1）
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        ・<strong>逆（ぎゃく）</strong>：「p ならば q」の仮定と結論を入れかえた「q ならば p」。<br>
+        ・<strong>反例（はんれい）</strong>：仮定（q）を満たすが、結論（p）が成り立たない具体的な例を1つ示します。
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・解説を見る</summary>
+      <div class="details-body">
+        <ul>
+          <li><strong>(1) 逆：</strong>△ABC で、∠A＋∠B＝90° ならば、∠C＝90° である。<br>
+          <strong>正誤：正しい</strong>（∠C＝180°－90°＝90°）</li>
+          <li><strong>(2) 逆：</strong>自然数 a, b について、a＋b が偶数ならば、a, b はともに偶数である。<br>
+          <strong>正誤：正しくない</strong>（反例：a＝1, b＝3 のとき a＋b＝4 で偶数だが、a, b は奇数）</li>
+          <li><strong>(3) 逆：</strong>2つの三角形の面積が等しいならば、その2つの三角形は合同である。<br>
+          <strong>正誤：正しくない</strong>（反例：底辺6cm・高さ2cmの三角形と、底辺4cm・高さ3cmの三角形はともに面積が6cm²だが合同ではない）</li>
+          <li><strong>(4) 逆：</strong>xy＝6 ならば、x＝2, y＝3 である。<br>
+          <strong>正誤：正しくない</strong>（反例：x＝1, y＝6 のとき xy＝6 だが、x＝2, y＝3 ではない）</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <!-- ==================== 1節 三角形 ④ ==================== -->
+  <div class="goal-banner" id="sec4">
+    <span class="goal-meta">1節 三角形 ④</span>
+    <h2>正三角形について学ぼう</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題⑥</span>
+      <span class="ref-info">正三角形の性質とその逆の証明（教科書 P137 問3）</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      次のことがらを証明しなさい。<br>
+      (1) △ABC で、AB＝BC＝CA ならば、∠A＝∠B＝∠C である。<br>
+      (2) △ABC で、∠A＝∠B＝∠C ならば、AB＝BC＝CA である。
+    </div>
+    <div class="figure-container">
+      <div class="figure-box">
+        <svg class="geom" width="200" height="160" viewBox="0 0 200 160">
+          <polygon points="100,20 30,140 170,140" fill="none" stroke="#111827" stroke-width="2"/>
+          <text x="95" y="15">A</text>
+          <text x="15" y="146">B</text>
+          <text x="175" y="146">C</text>
+        </svg>
+        <div class="figure-caption">3つの辺が等しい ⇔ 3つの角がすべて60°</div>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        正三角形を「特別な二等辺三角形」として見ます。<br>
+        ・(1)では「AB＝AC より ∠B＝∠C」「BA＝BC より ∠A＝∠C」を組み合わせます。<br>
+        ・(2)では「∠B＝∠C より AB＝AC」「∠A＝∠C より BA＝BC」を組み合わせます。
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・証明を見る</summary>
+      <div class="details-body">
+        <div class="proof-box">
+          <strong>(1) の証明：</strong><br>
+          AB＝AC より、二等辺三角形の底角は等しいので ∠B＝∠C ……①<br>
+          また、BA＝BC より、同様にして ∠A＝∠C ……②<br>
+          ①、②より、<strong>∠A＝∠B＝∠C</strong>（3つの角はすべて 180°÷3＝60°）
+        </div>
+        <div class="proof-box">
+          <strong>(2) の証明：</strong><br>
+          ∠B＝∠C より、2つの角が等しい三角形は二等辺三角形であるから AB＝AC ……①<br>
+          また、∠A＝∠C より、同様にして BA＝BC ……②<br>
+          ①、②より、<strong>AB＝BC＝CA</strong>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題⑦</span>
+      <span class="ref-info">正三角形の性質を使った証明（教科書 P138 練習問題4）</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      正三角形ABCの3つの辺 AB, BC, CA 上に、それぞれ点 D, E, F を、AD＝BE＝CF となるようにとるとき、△DEF は正三角形であることを証明しなさい。
+    </div>
+    <div class="figure-container">
+      <div class="figure-box">
+        <svg class="geom" width="210" height="165" viewBox="0 0 210 165">
+          <polygon points="105,15 30,145 180,145" fill="none" stroke="#111827" stroke-width="2"/>
+          <polygon points="80,58 80,145 155,102" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="100" y="12">A</text>
+          <text x="15" y="152">B</text>
+          <text x="185" y="152">C</text>
+          <text x="64" y="58">D</text>
+          <text x="76" y="160">E</text>
+          <text x="162" y="102">F</text>
+        </svg>
+        <div class="figure-caption">正三角形ABCで AD＝BE＝CF</div>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        周囲にできる3つの三角形 <strong>△ADF, △BED, △CFE</strong> が合同であることを示して、DF＝ED＝FE を導きます。
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・証明を見る</summary>
+      <div class="details-body">
+        <div class="proof-box">
+          <strong>【証明】</strong><br>
+          △ABC は正三角形だから、AB＝BC＝CA ……①、∠A＝∠B＝∠C＝60° ……②<br>
+          仮定より AD＝BE＝CF ……③<br>
+          ①、③から、AB－AD＝BC－BE＝CA－CF となり、DB＝EC＝FA ……④<br>
+          △ADF, △BED, △CFE において、②、③、④より2組の辺とその間の角がそれぞれ等しいので、△ADF ≡ △BED ≡ △CFE<br>
+          対応する辺は等しいから DF＝ED＝FE となり、3つの辺がすべて等しいので、<strong>△DEF は正三角形である</strong>。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ==================== 1節 三角形 ⑤ ==================== -->
+  <div class="goal-banner" id="sec5">
+    <span class="goal-meta">1節 三角形 ⑤</span>
+    <h2>2つの直角三角形は、どんな時に合同になるか考えよう</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題⑧</span>
+      <span class="ref-info">直角三角形の合同条件の判定（教科書 P140 問1）</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      下の図の (ア)〜(カ) の直角三角形を、合同なものの組に分けなさい。また、そのとき使った合同条件をいいなさい。
+    </div>
+    <div class="figure-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem;">
+      <!-- (ア): 右下が直角、底辺5cm、右辺3cm -->
+      <div class="figure-box">
+        <svg class="geom" width="215" height="125" viewBox="0 0 215 125">
+          <polygon points="20,95 165,95 165,20" fill="#fef3c7" stroke="#111827" stroke-width="2"/>
+          <polyline points="154,95 154,84 165,84" fill="none" stroke="#111827" stroke-width="1.5"/>
+          <circle cx="132" cy="72" r="11" fill="#ffffff" stroke="#111827" stroke-width="1.2"/>
+          <text x="125" y="77" style="font-size:13px;">ア</text>
+          <text class="len" x="78" y="114">5cm</text>
+          <text class="len" x="171" y="62">3cm</text>
+        </svg>
+      </div>
+      <!-- (イ): 左下が直角、左辺3cm、斜辺5cm -->
+      <div class="figure-box">
+        <svg class="geom" width="215" height="125" viewBox="0 0 215 125">
+          <polygon points="50,20 50,95 170,95" fill="#fef3c7" stroke="#111827" stroke-width="2"/>
+          <polyline points="50,84 61,84 61,95" fill="none" stroke="#111827" stroke-width="1.5"/>
+          <circle cx="84" cy="72" r="11" fill="#ffffff" stroke="#111827" stroke-width="1.2"/>
+          <text x="77" y="77" style="font-size:13px;">イ</text>
+          <text class="len" x="12" y="62">3cm</text>
+          <text class="len" x="114" y="52">5cm</text>
+        </svg>
+      </div>
+      <!-- (ウ): 上が直角、斜辺(底辺)5cm、左下の角70° -->
+      <div class="figure-box">
+        <svg class="geom" width="215" height="125" viewBox="0 0 215 125">
+          <polygon points="20,95 185,95 40,40" fill="#fef3c7" stroke="#111827" stroke-width="2"/>
+          <polyline points="36,50 46,54 50,44" fill="none" stroke="#111827" stroke-width="1.5"/>
+          <path d="M 38,95 A 18,18 0 0,0 26,78" fill="none" stroke="#111827" stroke-width="1.5"/>
+          <text class="deg" x="42" y="88">70°</text>
+          <circle cx="96" cy="77" r="11" fill="#ffffff" stroke="#111827" stroke-width="1.2"/>
+          <text x="89" y="82" style="font-size:13px;">ウ</text>
+          <text class="len" x="88" y="114">5cm</text>
+        </svg>
+      </div>
+      <!-- (エ): 上が直角、右斜辺3cm、底辺(斜辺)5cm -->
+      <div class="figure-box">
+        <svg class="geom" width="215" height="125" viewBox="0 0 215 125">
+          <polygon points="20,95 170,95 116,23" fill="#fef3c7" stroke="#111827" stroke-width="2"/>
+          <polyline points="107,30 114,39 123,32" fill="none" stroke="#111827" stroke-width="1.5"/>
+          <circle cx="98" cy="72" r="11" fill="#ffffff" stroke="#111827" stroke-width="1.2"/>
+          <text x="91" y="77" style="font-size:13px;">エ</text>
+          <text class="len" x="148" y="58">3cm</text>
+          <text class="len" x="80" y="114">5cm</text>
+        </svg>
+      </div>
+      <!-- (オ): 右下が直角、斜辺5cm、左下の角20° -->
+      <div class="figure-box">
+        <svg class="geom" width="215" height="125" viewBox="0 0 215 125">
+          <polygon points="20,95 185,95 185,35" fill="#fef3c7" stroke="#111827" stroke-width="2"/>
+          <polyline points="174,95 174,84 185,84" fill="none" stroke="#111827" stroke-width="1.5"/>
+          <path d="M 48,95 A 28,28 0 0,0 46,85" fill="none" stroke="#111827" stroke-width="1.5"/>
+          <text class="deg" x="45" y="113">20°</text>
+          <circle cx="144" cy="76" r="11" fill="#ffffff" stroke="#111827" stroke-width="1.2"/>
+          <text x="137" y="81" style="font-size:13px;">オ</text>
+          <text class="len" x="85" y="58">5cm</text>
+        </svg>
+      </div>
+      <!-- (カ): 左上が直角、左辺3cm、上辺5cm -->
+      <div class="figure-box">
+        <svg class="geom" width="215" height="125" viewBox="0 0 215 125">
+          <polygon points="35,25 180,25 35,105" fill="#fef3c7" stroke="#111827" stroke-width="2"/>
+          <polyline points="35,36 46,36 46,25" fill="none" stroke="#111827" stroke-width="1.5"/>
+          <circle cx="78" cy="54" r="11" fill="#ffffff" stroke="#111827" stroke-width="1.2"/>
+          <text x="71" y="59" style="font-size:13px;">カ</text>
+          <text class="len" x="0" y="68">3cm</text>
+          <text class="len" x="92" y="18">5cm</text>
+        </svg>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        ・<strong>(ア) と (カ)</strong> は、5cm と 3cm の辺が「直角をはさむ2辺」になっています。<br>
+        ・<strong>(イ) と (エ)</strong> は、直角の向かい側の「斜辺（5cm）」と「他の1辺（3cm）」が等しくなっています。<br>
+        ・<strong>(ウ) と (オ)</strong> は、どちらも斜辺が 5cm です。(ウ)の残りの鋭角は 90°－70°＝20° です。
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・解説を見る</summary>
+      <div class="details-body">
+        <ul>
+          <li><strong>(ア) と (カ)</strong>：<strong>2組の辺とその間の角がそれぞれ等しい</strong><br>
+          （5cm と 3cm の2辺と、その間の直角 90° がそれぞれ等しい）</li>
+          <li><strong>(イ) と (エ)</strong>：<strong>直角三角形の斜辺と他の1辺がそれぞれ等しい</strong><br>
+          （斜辺 5cm と、他の1辺 3cm がそれぞれ等しい）</li>
+          <li><strong>(ウ) と (オ)</strong>：<strong>直角三角形の斜辺と1つの鋭角がそれぞれ等しい</strong><br>
+          （(ウ)のもう1つの鋭角は 90°－70°＝20° となり、斜辺 5cm と 20° の鋭角がそれぞれ等しい）</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <!-- ==================== 1節 三角形 ⑥ ==================== -->
+  <div class="goal-banner" id="sec6">
+    <span class="goal-meta">1節 三角形 ⑥</span>
+    <h2>図形の性質の証明に、直角三角形の合同条件を使ってみよう</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題⑨</span>
+      <span class="ref-info">2辺への垂線が等しい点と角の二等分線（教科書 P141 問1）</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      ∠XOY の内部の点 P から、2辺 OX, OY にそれぞれ垂線 PH, PK をひきます。PH＝PK であるとき、点 P は ∠XOY の二等分線上にある（∠POH＝∠POK）ことを証明しなさい。
+    </div>
+    <div class="figure-container">
+      <div class="figure-box">
+        <svg class="geom" width="235" height="145" viewBox="0 0 235 145">
+          <line x1="25" y1="120" x2="215" y2="120" stroke="#111827" stroke-width="1.8"/>
+          <line x1="25" y1="120" x2="185" y2="20" stroke="#111827" stroke-width="1.8"/>
+          <line x1="25" y1="120" x2="205" y2="65" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="5,3"/>
+          <line x1="165" y1="77" x2="140" y2="48" stroke="#2563eb" stroke-width="1.8"/>
+          <line x1="165" y1="77" x2="165" y2="120" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="12" y="125">O</text>
+          <text x="190" y="22">X</text>
+          <text x="216" y="125">Y</text>
+          <text x="125" y="45">H</text>
+          <text x="160" y="137">K</text>
+          <text x="172" y="73">P</text>
+        </svg>
+        <div class="figure-caption">仮定：PH⊥OX, PK⊥OY, PH＝PK → 結論：∠POH＝∠POK</div>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        2つの直角三角形 <strong>△POH と △POK</strong> において、斜辺 OP が共通で、仮定より他の1辺 PH＝PK が等しいことを使います。
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・証明を見る</summary>
+      <div class="details-body">
+        <div class="proof-box">
+          <strong>【証明】</strong><br>
+          △POH と △POK において、<br>
+          垂線より、∠PHO＝∠PKO＝90° ……①<br>
+          共通な斜辺より、OP＝OP ……②<br>
+          仮定より、PH＝PK ……③<br>
+          ①、②、③から、直角三角形の斜辺と他の1辺がそれぞれ等しいので、△POH ≡ △POK<br>
+          合同な図形の対応する角は等しいので、∠POH＝∠POK<br>
+          したがって、<strong>点 P は ∠XOY の二等分線上にある</strong>。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題⑩</span>
+      <span class="ref-info">直角三角形の合同条件を使った応用証明（教科書 P142 問2）</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      △ABC の頂点 B, C から辺 AC, AB にそれぞれ垂線 BD, CE をひきます。BD＝CE であるとき、△ABC は二等辺三角形であることを証明しなさい。
+    </div>
+    <div class="figure-container">
+      <div class="figure-box">
+        <svg class="geom" width="200" height="165" viewBox="0 0 200 165">
+          <polygon points="100,15 35,145 165,145" fill="none" stroke="#111827" stroke-width="2"/>
+          <line x1="35" y1="145" x2="142" y2="99" stroke="#2563eb" stroke-width="1.8"/>
+          <line x1="165" y1="145" x2="58" y2="99" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="95" y="12">A</text>
+          <text x="20" y="152">B</text>
+          <text x="170" y="152">C</text>
+          <text x="148" y="100">D</text>
+          <text x="43" y="100">E</text>
+        </svg>
+        <div class="figure-caption">仮定：BD⊥AC, CE⊥AB, BD＝CE</div>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        辺 BC を斜辺として共有する2つの直角三角形 <strong>△BCD と △CBE</strong> の合同（「斜辺と他の1辺がそれぞれ等しい」）を示し、∠DCB＝∠EBC（つまり ∠ACB＝∠ABC）を導きます。
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・証明を見る</summary>
+      <div class="details-body">
+        <div class="proof-box">
+          <strong>【証明】</strong><br>
+          △BCD と △CBE において、<br>
+          垂線より、∠BDC＝∠CEB＝90° ……①<br>
+          共通な斜辺より、BC＝CB ……②<br>
+          仮定より、BD＝CE ……③<br>
+          ①、②、③から、直角三角形の斜辺と他の1辺がそれぞれ等しいので、△BCD ≡ △CBE<br>
+          合同な図形の対応する角は等しいので、∠DCB＝∠EBC（すなわち ∠ACB＝∠ABC）<br>
+          2つの角が等しいので、<strong>△ABC は二等辺三角形である</strong>。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <footer>
+    中学校 2年 数学｜5章 図形の性質と証明（1節 三角形 ①〜⑥）演習問題シート
+  </footer>
+</div>
+</body>
+</html>
