@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中学2年 数学｜5章 2節「平行四辺形」演習問題シート</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-mid: #2563eb;
+    --primary-light: #eff6ff;
+    --secondary: #0f766e;
+    --secondary-light: #f0fdfa;
+    --accent: #b45309;
+    --accent-light: #fffbeb;
+    --danger: #b91c1c;
+    --text: #1f2937;
+    --text-muted: #4b5563;
+    --border: #d1d5db;
+    --bg: #f8fafc;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.75;
+    color: var(--text);
+    background-color: var(--bg);
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 2rem 2.25rem;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  }
+  header {
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 1.1rem;
+    margin-bottom: 1.75rem;
+  }
+  header .badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 0.45rem;
+  }
+  header h1 {
+    margin: 0.2rem 0;
+    font-size: 1.65rem;
+    color: var(--primary);
+  }
+  header p {
+    margin: 0.25rem 0 0 0;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+  }
+  nav.toc {
+    background: var(--primary-light);
+    border: 1px solid #bfdbfe;
+    padding: 1.25rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2.25rem;
+  }
+  nav.toc h2 {
+    margin: 0 0 0.75rem 0;
+    font-size: 1.1rem;
+    color: var(--primary);
+    border-bottom: 1px solid #bfdbfe;
+    padding-bottom: 0.4rem;
+  }
+  nav.toc ul {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  nav.toc li a {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.35rem 0.55rem;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    transition: background-color 0.15s;
+  }
+  nav.toc li a:hover {
+    background-color: #dbeafe;
+    color: var(--primary);
+  }
+  .toc-badge {
+    display: inline-block;
+    min-width: 8.6rem;
+    text-align: center;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: bold;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .toc-page {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .goal-banner {
+    background: linear-gradient(90deg, var(--primary), var(--primary-mid));
+    color: #fff;
+    padding: 0.75rem 1.15rem;
+    border-radius: 6px;
+    margin-top: 2.75rem;
+    margin-bottom: 1.25rem;
+    scroll-margin-top: 1.25rem;
+  }
+  .goal-banner .goal-meta {
+    font-size: 0.82rem;
+    font-weight: bold;
+    opacity: 0.92;
+    display: block;
+  }
+  .goal-banner h2 {
+    margin: 0.15rem 0 0 0;
+    font-size: 1.22rem;
+  }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.4rem;
+    background: #fff;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 0.8rem;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 0.5rem;
+  }
+  .tag {
+    background: var(--primary);
+    color: #fff;
+    font-weight: bold;
+    font-size: 0.88rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 4px;
+  }
+  .tag.task {
+    background: var(--danger);
+  }
+  .ref-info {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .back-to-top {
+    margin-left: auto;
+    font-size: 0.82rem;
+    color: var(--primary);
+    text-decoration: none;
+  }
+  .back-to-top:hover {
+    text-decoration: underline;
+  }
+  .problem-text {
+    font-weight: bold;
+    margin-bottom: 0.75rem;
+  }
+  .figure-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 0.75rem 0 1rem 0;
+  }
+  .figure-box {
+    text-align: center;
+  }
+  .figure-caption {
+    font-size: 0.84rem;
+    font-weight: bold;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+  }
+  svg.geom {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  svg.geom text {
+    font-family: "Times New Roman", "Hiragino Kaku Gothic ProN", serif;
+    font-size: 15px;
+    font-weight: bold;
+    fill: #111827;
+  }
+  svg.geom text.deg {
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    font-size: 13px;
+    fill: #1d4ed8;
+  }
+  svg.geom text.len {
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    font-size: 13px;
+    fill: #0f766e;
+  }
+  details {
+    margin-top: 0.7rem;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  details.hint {
+    background: var(--accent-light);
+    border: 1px solid #fcd34d;
+  }
+  details.hint summary {
+    background: #fef3c7;
+    color: var(--accent);
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+  }
+  details.answer {
+    background: var(--secondary-light);
+    border: 1px solid #99f6e4;
+  }
+  details.answer summary {
+    background: #ccfbf1;
+    color: var(--secondary);
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+  }
+  .details-body {
+    padding: 0.95rem 1.2rem;
+  }
+  .proof-box {
+    background: #ffffff;
+    border-left: 4px solid var(--secondary);
+    padding: 0.8rem 1rem;
+    margin: 0.45rem 0;
+    border-radius: 0 4px 4px 0;
+  }
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.84rem;
+  }
+  @media print {
+    body { background: #fff; }
+    .container { box-shadow: none; margin: 0; padding: 0; }
+    details { display: block; }
+    .back-to-top { display: none; }
+  }
+</style>
+</head>
+<body id="top">
+<div class="container">
+  <header>
+    <span class="badge">中学校 2年 数学 ｜ 5章 図形の性質と証明（2節 平行四辺形）</span>
+    <h1>2節「平行四辺形」演習問題シート</h1>
+    <p>スライド「2節 平行四辺形 ①〜④」の学習のめあてと課題1〜課題10に対応した演習問題・ヒント・解説集です。</p>
+  </header>
+
+  <nav class="toc">
+    <h2>2節 平行四辺形 ①〜④ 目次</h2>
+    <ul>
+      <li><a href="#sec1"><span class="toc-badge">2節 平行四辺形 ①</span><span>証明を通して、平行四辺形の性質を理解しよう（課題1〜課題3）</span><span class="toc-page">性質（定理）</span></a></li>
+      <li><a href="#sec2"><span class="toc-badge">2節 平行四辺形 ②</span><span>平行四辺形になるための条件を考えよう（課題4・課題5）</span><span class="toc-page">なるための条件</span></a></li>
+      <li><a href="#sec3"><span class="toc-badge">2節 平行四辺形 ③</span><span>いろいろな四角形の性質について学ぼう（課題6・課題7）</span><span class="toc-page">特別な平行四辺形</span></a></li>
+      <li><a href="#sec4"><span class="toc-badge">2節 平行四辺形 ④</span><span>面積を変えずに、図形の形を変える方法を考えよう（課題8〜課題10）</span><span class="toc-page">等積変形・土地の境界</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== 2節 平行四辺形 ① ==================== -->
+  <div class="goal-banner" id="sec1">
+    <span class="goal-meta">2節 平行四辺形 ①</span>
+    <h2>証明を通して、平行四辺形の性質を理解しよう</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題1</span>
+      <span class="ref-info">平行四辺形の性質➊（対辺）・性質❷（対角）の証明</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      ▱ABCD で、対角線 AC をひくことにより、次の性質➊・❷を証明しなさい。<br>
+      (1) 平行四辺形の2組の対辺はそれぞれ等しい（AB＝CD, BC＝DA）<br>
+      (2) 平行四辺形の2組の対角はそれぞれ等しい（∠B＝∠D, ∠BAD＝∠BCD）
+    </div>
+    <div class="figure-container">
+      <div class="figure-box">
+        <svg class="geom" width="240" height="150" viewBox="0 0 240 150">
+          <polygon points="75,25 215,25 165,125 25,125" fill="none" stroke="#111827" stroke-width="2"/>
+          <line x1="75" y1="25" x2="165" y2="125" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3"/>
+          <text x="64" y="20">A</text>
+          <text x="12" y="132">B</text>
+          <text x="170" y="132">C</text>
+          <text x="220" y="24">D</text>
+        </svg>
+        <div class="figure-caption">仮定：AB // DC, AD // BC（平行四辺形の定義）</div>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        対角線 AC で分けられた <strong>△ABC と △CDA</strong> の合同を示します。<br>
+        ・平行線の<strong>錯角</strong>が等しいことから、AB // DC より <strong>∠BAC＝∠DCA</strong>、AD // BC より <strong>∠BCA＝∠DAC</strong> がいえます。<br>
+        ・さらに <strong>AC＝CA（共通な辺）</strong> を使えば、「1組の辺とその両端の角がそれぞれ等しい」で合同がいえます。
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・証明を見る</summary>
+      <div class="details-body">
+        <div class="proof-box">
+          <strong>【証明】</strong><br>
+          △ABC と △CDA において、<br>
+          共通な辺より、AC＝CA ……①<br>
+          AB // DC より、平行線の錯角は等しいので ∠BAC＝∠DCA ……②<br>
+          AD // BC より、平行線の錯角は等しいので ∠BCA＝∠DAC ……③<br>
+          ①、②、③から、1組の辺とその両端の角がそれぞれ等しいので、△ABC ≡ △CDA<br>
+          <strong>(1)</strong> 合同な図形の対応する辺は等しいので、<strong>AB＝CD, BC＝DA</strong>（性質➊）<br>
+          <strong>(2)</strong> 合同な図形の対応する角は等しいので、<strong>∠B＝∠D</strong><br>
+          また、②、③より ∠BAC＋∠DAC＝∠DCA＋∠BCA となるから、<strong>∠BAD＝∠BCD</strong>（性質❷）
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題2</span>
+      <span class="ref-info">平行四辺形の性質❸（対角線）の証明</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      ▱ABCD の2つの対角線 AC, BD の交点を O とするとき、対角線はそれぞれの中点で交わる（AO＝CO, BO＝DO）ことを証明しなさい。
+    </div>
+    <div class="figure-container">
+      <div class="figure-box">
+        <svg class="geom" width="240" height="150" viewBox="0 0 240 150">
+          <polygon points="75,25 215,25 165,125 25,125" fill="none" stroke="#111827" stroke-width="2"/>
+          <line x1="75" y1="25" x2="165" y2="125" stroke="#2563eb" stroke-width="1.8"/>
+          <line x1="25" y1="125" x2="215" y2="25" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="64" y="20">A</text>
+          <text x="12" y="132">B</text>
+          <text x="170" y="132">C</text>
+          <text x="220" y="24">D</text>
+          <text x="116" y="64">O</text>
+        </svg>
+        <div class="figure-caption">仮定：AB // DC, AB＝DC → 結論：AO＝CO, BO＝DO</div>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        向かい合う2つの三角形 <strong>△OAB と △OCD</strong> に注目します。<br>
+        ・性質➊より、対辺の長さは等しいので <strong>AB＝CD</strong><br>
+        ・平行線の錯角より、AB // DC から <strong>∠OAB＝∠OCD</strong>、<strong>∠OBA＝∠ODC</strong><br>
+        「1組の辺とその両端の角がそれぞれ等しい」で合同を示しましょう。
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・証明を見る</summary>
+      <div class="details-body">
+        <div class="proof-box">
+          <strong>【証明】</strong><br>
+          △OAB と △OCD において、<br>
+          平行四辺形の対辺は等しいので、AB＝CD ……①<br>
+          AB // DC より、平行線の錯角は等しいので ∠OAB＝∠OCD ……②、∠OBA＝∠ODC ……③<br>
+          ①、②、③から、1組の辺とその両端の角がそれぞれ等しいので、△OAB ≡ △OCD<br>
+          合同な図形の対応する辺は等しいので、<strong>AO＝CO, BO＝DO</strong>（性質❸）
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題3</span>
+      <span class="ref-info">平行四辺形の性質を使った辺の長さ・角の大きさの計算</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      下の図の ▱ABCD（対角線の交点を O とする）で、x, y の値をそれぞれ求めなさい。
+    </div>
+    <div class="figure-container">
+      <div class="figure-box">
+        <svg class="geom" width="240" height="150" viewBox="0 0 240 150">
+          <polygon points="75,25 215,25 165,125 25,125" fill="none" stroke="#111827" stroke-width="2"/>
+          <text class="len" x="135" y="18">6cm</text>
+          <text class="len" x="85" y="142">x cm</text>
+          <text class="deg" x="45" y="116">65°</text>
+          <text class="deg" x="180" y="45">y°</text>
+          <text x="64" y="20">A</text>
+          <text x="12" y="132">B</text>
+          <text x="170" y="132">C</text>
+          <text x="220" y="24">D</text>
+        </svg>
+        <div class="figure-caption">(1) AD＝6cm, ∠B＝65°</div>
+      </div>
+      <div class="figure-box">
+        <svg class="geom" width="240" height="150" viewBox="0 0 240 150">
+          <polygon points="75,25 215,25 165,125 25,125" fill="none" stroke="#111827" stroke-width="2"/>
+          <line x1="75" y1="25" x2="165" y2="125" stroke="#2563eb" stroke-width="1.6"/>
+          <line x1="25" y1="125" x2="215" y2="25" stroke="#2563eb" stroke-width="1.6"/>
+          <text class="len" x="72" y="62">4cm</text>
+          <text class="len" x="148" y="102">x cm</text>
+          <text class="deg" x="95" y="42">35°</text>
+          <text class="deg" x="128" y="118">y°</text>
+          <text x="64" y="20">A</text>
+          <text x="12" y="132">B</text>
+          <text x="170" y="132">C</text>
+          <text x="220" y="24">D</text>
+          <text x="116" y="62">O</text>
+        </svg>
+        <div class="figure-caption">(2) AO＝4cm, ∠DAC＝35°</div>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        ・(1) 性質➊「2組の対辺はそれぞれ等しい」、性質❷「2組の対角はそれぞれ等しい」を使います。<br>
+        ・(2) 性質❸「対角線はそれぞれの中点で交わる」と、AD // BC の錯角が等しいことを使います。
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・解説を見る</summary>
+      <div class="details-body">
+        <strong>(1) x＝6, y＝65</strong>（BC＝AD＝6cm, ∠D＝∠B＝65°）<br>
+        <strong>(2) x＝4, y＝35</strong>（CO＝AO＝4cm, AD // BC の錯角より ∠ACB＝∠DAC＝35°）
+      </div>
+    </details>
+  </div>
+
+  <!-- ==================== 2節 平行四辺形 ② ==================== -->
+  <div class="goal-banner" id="sec2">
+    <span class="goal-meta">2節 平行四辺形 ②</span>
+    <h2>平行四辺形になるための条件を考えよう</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題4</span>
+      <span class="ref-info">平行四辺形になるための5つの条件の判定</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      次の (1)〜(4) の四角形ABCD は、平行四辺形であるといえますか。いえる場合は「いえる」と答え、そのとき使った平行四辺形になるための条件をかきなさい。いえない場合は「いえない」と答えなさい。（対角線の交点を O とします）<br>
+      (1) AB＝5cm, BC＝7cm, CD＝5cm, DA＝7cm<br>
+      (2) ∠A＝110°, ∠B＝70°, ∠C＝110°, ∠D＝70°<br>
+      (3) AD // BC, AB＝DC＝6cm<br>
+      (4) AD // BC, AD＝BC＝8cm
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        平行四辺形になるための5つの条件を確認しましょう。<br>
+        ① 2組の対辺がそれぞれ平行である（定義）<br>
+        ② 2組の対辺がそれぞれ等しい<br>
+        ③ 2組の対角がそれぞれ等しい<br>
+        ④ 対角線がそれぞれの中点で交わる<br>
+        ⑤ 1組の対辺が平行でその長さが等しい<br>
+        ※(3)は「平行な辺（ADとBC）」と「長さが等しい辺（ABとDC）」が別の組になっている点に注意！等脚台形の反例があります。
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・解説を見る</summary>
+      <div class="details-body">
+        <ul>
+          <li><strong>(1) いえる</strong>｜条件：<strong>2組の対辺がそれぞれ等しい</strong>（AB＝CD＝5cm, BC＝DA＝7cm）</li>
+          <li><strong>(2) いえる</strong>｜条件：<strong>2組の対角がそれぞれ等しい</strong>（∠A＝∠C＝110°, ∠B＝∠D＝70°）</li>
+          <li><strong>(3) いえない</strong>（AD // BC かつ AB＝DC だけでは、等脚台形になる場合があり平行四辺形とは限らない）</li>
+          <li><strong>(4) いえる</strong>｜条件：<strong>1組の対辺が平行でその長さが等しい</strong>（AD // BC かつ AD＝BC＝8cm）</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題5</span>
+      <span class="ref-info">平行四辺形になるための条件を使った証明</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      ▱ABCD の辺 AD, BC の中点を、それぞれ M, N とします。このとき、四角形ANCM は平行四辺形であることを証明しなさい。
+    </div>
+    <div class="figure-container">
+      <div class="figure-box">
+        <svg class="geom" width="250" height="150" viewBox="0 0 250 150">
+          <polygon points="75,25 225,25 175,125 25,125" fill="none" stroke="#111827" stroke-width="2"/>
+          <polygon points="75,25 150,25 175,125 100,125" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+          <circle cx="150" cy="25" r="3.5" fill="#b91c1c"/>
+          <circle cx="100" cy="125" r="3.5" fill="#b91c1c"/>
+          <text x="64" y="20">A</text>
+          <text x="145" y="18">M</text>
+          <text x="230" y="24">D</text>
+          <text x="12" y="132">B</text>
+          <text x="95" y="143">N</text>
+          <text x="180" y="132">C</text>
+        </svg>
+        <div class="figure-caption">仮定：▱ABCD で AM＝MD, BN＝NC</div>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        四角形ANCM の1組の対辺 <strong>AM と NC</strong> に注目します。<br>
+        ・もとの四角形が ▱ABCD なので、<strong>AD // BC</strong>（つまり <strong>AM // NC</strong>）かつ <strong>AD＝BC</strong> です。<br>
+        ・M, N はそれぞれの中点なので、AM と NC の長さも等しくなります。<br>
+        条件「<strong>1組の対辺が平行でその長さが等しい</strong>」を使いましょう。
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・証明を見る</summary>
+      <div class="details-body">
+        <div class="proof-box">
+          <strong>【証明】</strong><br>
+          四角形ANCM において、<br>
+          ▱ABCD の対辺は平行なので、AD // BC より <strong>AM // NC</strong> ……①<br>
+          また、▱ABCD の対辺は等しいので、AD＝BC ……②<br>
+          仮定より M, N はそれぞれ辺 AD, BC の中点だから、<br>
+          AM＝1/2 AD, NC＝1/2 BC ……③<br>
+          ②、③より、<strong>AM＝NC</strong> ……④<br>
+          ①、④から、1組の対辺が平行でその長さが等しいので、<strong>四角形ANCM は平行四辺形である</strong>。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ==================== 2節 平行四辺形 ③ ==================== -->
+  <div class="goal-banner" id="sec3">
+    <span class="goal-meta">2節 平行四辺形 ③</span>
+    <h2>いろいろな四角形の性質について学ぼう</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題6</span>
+      <span class="ref-info">長方形・ひし形の対角線の性質の証明</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      次の性質をそれぞれ証明しなさい。<br>
+      (1) 長方形の対角線の長さは等しい（長方形ABCD で AC＝BD）。<br>
+      (2) ひし形の対角線は垂直に交わる（ひし形ABCD で AC⊥BD）。
+    </div>
+    <div class="figure-container">
+      <div class="figure-box">
+        <svg class="geom" width="210" height="145" viewBox="0 0 210 145">
+          <rect x="35" y="25" width="140" height="90" fill="none" stroke="#111827" stroke-width="2"/>
+          <line x1="35" y1="25" x2="175" y2="115" stroke="#2563eb" stroke-width="1.8"/>
+          <line x1="35" y1="115" x2="175" y2="25" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="20" y="24">A</text>
+          <text x="20" y="122">B</text>
+          <text x="180" y="122">C</text>
+          <text x="180" y="24">D</text>
+        </svg>
+        <div class="figure-caption">(1) 長方形ABCD（4つの角がすべて90°）</div>
+      </div>
+      <div class="figure-box">
+        <svg class="geom" width="210" height="145" viewBox="0 0 210 145">
+          <polygon points="105,15 35,70 105,125 175,70" fill="none" stroke="#111827" stroke-width="2"/>
+          <line x1="105" y1="15" x2="105" y2="125" stroke="#2563eb" stroke-width="1.8"/>
+          <line x1="35" y1="70" x2="175" y2="70" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="100" y="12">A</text>
+          <text x="18" y="75">B</text>
+          <text x="100" y="140">C</text>
+          <text x="180" y="75">D</text>
+          <text x="110" y="65">O</text>
+        </svg>
+        <div class="figure-caption">(2) ひし形ABCD（4つの辺がすべて等しい）</div>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        ・(1) <strong>△ABC と △DCB</strong> に注目し、「2組の辺とその間の角（AB＝DC, BC＝CB, ∠ABC＝∠DCB＝90°）」から合同を示します。<br>
+        ・(2) ひし形も平行四辺形なので対角線は中点で交わり（AO＝CO）、さらに4つの辺が等しい（AB＝CB）ので、<strong>△OAB ≡ △OCB</strong>（3組の辺がそれぞれ等しい）から ∠AOB＝∠COB＝90° を導きます。
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・証明を見る</summary>
+      <div class="details-body">
+        <div class="proof-box">
+          <strong>(1) の証明：</strong><br>
+          △ABC と △DCB において、<br>
+          長方形は平行四辺形であるから、対辺は等しいので AB＝DC ……①<br>
+          共通な辺より、BC＝CB ……②<br>
+          長方形の4つの角は等しいので、∠ABC＝∠DCB＝90° ……③<br>
+          ①、②、③から、2組の辺とその間の角がそれぞれ等しいので、△ABC ≡ △DCB<br>
+          合同な図形の対応する辺は等しいので、<strong>AC＝BD</strong>
+        </div>
+        <div class="proof-box">
+          <strong>(2) の証明：</strong><br>
+          対角線 AC, BD の交点を O とし、△OAB と △OCB において、<br>
+          ひし形の4つの辺は等しいので、AB＝CB ……①<br>
+          ひし形は平行四辺形であるから、対角線はそれぞれの中点で交わるので AO＝CO ……②<br>
+          共通な辺より、BO＝BO ……③<br>
+          ①、②、③から、3組の辺がそれぞれ等しいので、△OAB ≡ △OCB<br>
+          対応する角は等しいから ∠AOB＝∠COB であり、∠AOB＋∠COB＝180° より ∠AOB＝90°<br>
+          したがって、<strong>AC⊥BD</strong>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題7</span>
+      <span class="ref-info">どんな四角形になるか考えよう（特別な平行四辺形の判定）</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      次の (1)〜(3) のような ▱ABCD は、それぞれ、どんな四角形でしょうか。<br>
+      (1) <u>∠A＝∠B</u> である ▱ABCD<br>
+      (2) <u>AB＝BC</u> である ▱ABCD<br>
+      (3) <u>∠A＝∠B，AB＝BC</u> である ▱ABCD
+    </div>
+    <div class="figure-container">
+      <div class="figure-box">
+        <svg class="geom" width="240" height="145" viewBox="0 0 240 145">
+          <polygon points="65,25 215,25 180,120 30,120" fill="none" stroke="#111827" stroke-width="2"/>
+          <text x="58" y="20">A</text>
+          <text x="16" y="132">B</text>
+          <text x="184" y="132">C</text>
+          <text x="218" y="20">D</text>
+        </svg>
+        <div class="figure-caption">▱ABCD（AD // BC, AB // DC）</div>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        ・(1) ▱ABCD では AD // BC なので、隣り合う2つの角の和は <strong>∠A＋∠B＝180°</strong> です。∠A＝∠B なら 1つの角は 180°÷2＝<strong>90°</strong> になります。<br>
+        ・(2) 平行四辺形の対辺は等しい（AB＝DC, BC＝AD）ので、隣り合う AB と BC が等しくなると 4つの辺がすべて等しくなります。<br>
+        ・(3) は (1) と (2) の両方の条件を満たしています。
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・解説を見る</summary>
+      <div class="details-body">
+        <ul>
+          <li><strong>(1) 長方形</strong><br>
+          （AD // BC より ∠A＋∠B＝180° であり、∠A＝∠B なので ∠A＝∠B＝90°。対角も等しくなるため4つの角がすべて90°になり、長方形になります）</li>
+          <li><strong>(2) ひし形</strong><br>
+          （平行四辺形の対辺は等しいので AB＝DC, BC＝AD であり、AB＝BC とあわせて AB＝BC＝CD＝DA となるため、4つの辺がすべて等しいひし形になります）</li>
+          <li><strong>(3) 正方形</strong><br>
+          （(1)より長方形、(2)よりひし形の両方の性質をもつため、4つの角がすべて等しく4つの辺がすべて等しい正方形になります）</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <!-- ==================== 2節 平行四辺形 ④ ==================== -->
+  <div class="goal-banner" id="sec4">
+    <span class="goal-meta">2節 平行四辺形 ④</span>
+    <h2>面積を変えずに、図形の形を変える方法を考えよう</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題8</span>
+      <span class="ref-info">平行線と面積（等積な三角形の見つけ方）</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      下の図の ▱ABCD で、辺 BC 上に点 E、辺 CD 上に点 F をとるとき、色のついた <strong>△ABE と面積が等しい三角形</strong>をすべて見つけなさい。
+    </div>
+    <div class="figure-container">
+      <div class="figure-box">
+        <svg class="geom" width="265" height="165" viewBox="0 0 265 165">
+          <!-- Shaded triangle ABE -->
+          <polygon points="62,25 25,135 128,135" fill="#fef3c7" stroke="none"/>
+          <!-- Parallelogram ABCD -->
+          <polygon points="62,25 238,25 201,135 25,135" fill="none" stroke="#111827" stroke-width="2"/>
+          <!-- Internal segments -->
+          <!-- AE -->
+          <line x1="62" y1="25" x2="128" y2="135" stroke="#111827" stroke-width="1.5"/>
+          <!-- BD -->
+          <line x1="25" y1="135" x2="238" y2="25" stroke="#111827" stroke-width="1.5"/>
+          <!-- AF -->
+          <line x1="62" y1="25" x2="216" y2="90" stroke="#111827" stroke-width="1.5"/>
+          <!-- BF -->
+          <line x1="25" y1="135" x2="216" y2="90" stroke="#111827" stroke-width="1.5"/>
+          <!-- DE -->
+          <line x1="238" y1="25" x2="128" y2="135" stroke="#111827" stroke-width="1.5"/>
+          <!-- EF -->
+          <line x1="128" y1="135" x2="216" y2="90" stroke="#111827" stroke-width="1.5"/>
+          <!-- Vertex Labels -->
+          <text x="53" y="20">A</text>
+          <text x="12" y="148">B</text>
+          <text x="123" y="152">E</text>
+          <text x="198" y="152">C</text>
+          <text x="222" y="96">F</text>
+          <text x="242" y="20">D</text>
+        </svg>
+        <div class="figure-caption">▱ABCD（AD // BC, AB // DC）</div>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        平行線（<strong>AD // BC</strong> と <strong>AB // DC</strong>）の2組を使って、2段階で等積変形をします。<br>
+        ① <strong>AD // BC</strong> に注目：底辺 BE をそのままにして、頂点 A を D に動かすと <strong>△DBE</strong> ができます。<br>
+        ② <strong>AB // DC</strong> に注目：底辺 AB をそのままにして、頂点 E を C に動かしたり、F に動かしたりすると <strong>△ABC</strong> と <strong>△ABF</strong> ができます！
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・解説を見る</summary>
+      <div class="details-body">
+        <div class="proof-box">
+          <strong>【答え】△DBE，△ABC，△ABF</strong>（3つ）<br><br>
+          <strong>【理由】</strong><br>
+          ・<strong>△DBE</strong>：底辺 BE が共通で、AD // BC より高さが等しいため、△ABE＝△DBE<br>
+          ・<strong>△ABC</strong>：底辺 AB が共通で、AB // DC より高さが等しいため、△ABE＝△ABC<br>
+          ・<strong>△ABF</strong>：底辺 AB が共通で、AB // DC より高さが等しいため、△ABE＝△ABF
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題9</span>
+      <span class="ref-info">等積変形を使った図形の変形（四角形を三角形にする）</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      三角形は面積を変えずに形を変えることができます。では、右のような四角形ABCD を、面積を変えずに三角形にするには、どうすればよいかを考えましょう。
+    </div>
+    <div class="figure-container">
+      <div class="figure-box">
+        <svg class="geom" width="210" height="165" viewBox="0 0 210 165">
+          <polygon points="82,30 162,55 185,135 30,135" fill="none" stroke="#111827" stroke-width="2"/>
+          <text x="75" y="23">A</text>
+          <text x="18" y="150">B</text>
+          <text x="185" y="150">C</text>
+          <text x="166" y="52">D</text>
+        </svg>
+        <div class="figure-caption">四角形ABCD</div>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        ① まず、四角形ABCD に対角線 <strong>AC</strong> をひいて、<strong>△ABC と △ADC</strong> の2つの三角形に分けます。<br>
+        ② 次に、頂点 D を通り、対角線 AC に平行な直線（<strong>AC // DE</strong>）をひき、辺 BC を延長した直線との交点を E とします。<br>
+        ③ すると、<strong>△ADC と △AEC の面積が等しくなる</strong>ので、四角形全体が 1つの三角形（<strong>△ABE</strong>）にまとまります！
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・解説を見る</summary>
+      <div class="details-body">
+        <div class="figure-container" style="margin-top:0;">
+          <div class="figure-box">
+            <svg class="geom" width="265" height="165" viewBox="0 0 265 165">
+              <line x1="15" y1="135" x2="250" y2="135" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="82,30 162,55 185,135 30,135" fill="none" stroke="#111827" stroke-width="2"/>
+              <!-- Diagonal AC -->
+              <line x1="82" y1="30" x2="185" y2="135" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3"/>
+              <!-- Parallel DE -->
+              <line x1="138" y1="30" x2="242" y2="137" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <!-- New side AE -->
+              <line x1="82" y1="30" x2="240" y2="135" stroke="#b91c1c" stroke-width="2"/>
+              <circle cx="240" cy="135" r="3.5" fill="#b91c1c"/>
+              <text x="75" y="23">A</text>
+              <text x="18" y="150">B</text>
+              <text x="180" y="152">C</text>
+              <text x="166" y="52">D</text>
+              <text x="238" y="152" style="fill:#b91c1c;">E</text>
+            </svg>
+            <div class="figure-caption">AC // DE となる点 E をとると、四角形ABCD＝△ABE</div>
+          </div>
+        </div>
+        <div class="proof-box">
+          <strong>【方法】</strong><br>
+          ① 対角線 AC をひく。<br>
+          ② 頂点 D を通り、AC に平行な直線（AC // DE）をひき、辺 BC を延長した直線との交点を E とする。<br>
+          ③ 点 A と点 E を結ぶと、四角形ABCD と面積が等しい <strong>△ABE</strong> ができる。<br><br>
+          <strong>【理由】</strong><br>
+          AC // DE より、底辺 AC が共通で高さが等しいので △ADC＝△AEC。<br>
+          よって、四角形ABCD＝△ABC＋△ADC＝△ABC＋△AEC＝<strong>△ABE</strong>。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="tag task">課題10</span>
+      <span class="ref-info">等積変形の利用（土地の境界線の変更）</span>
+      <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
+    </div>
+    <div class="problem-text">
+      下の図のように、折れ線 ABC を境界とする 2つの土地 (ア), (イ) があります。それぞれの土地が、この形では使いにくいため、土地 (ア), (イ) の面積が変わらないようにして、境界を、A を通る線分 AD にあらためることになりました。<br>
+      点 D の位置は、どのように決めればよいですか。
+    </div>
+    <div class="figure-container">
+      <div class="figure-box">
+        <svg class="geom" width="275" height="165" viewBox="0 0 275 165">
+          <!-- Land (ア): P-Q-C-B-A -->
+          <polygon points="55,20 35,135 90,135 140,80 120,28" fill="#fef3c7" stroke="none"/>
+          <!-- Land (イ): A-B-C-R-S -->
+          <polygon points="120,28 140,80 90,135 245,135 225,40" fill="#dbeafe" stroke="none"/>
+          <!-- Outer boundary PQRS -->
+          <polygon points="55,20 225,40 245,135 35,135" fill="none" stroke="#111827" stroke-width="2"/>
+          <!-- Bent boundary ABC -->
+          <polyline points="120,28 140,80 90,135" fill="none" stroke="#111827" stroke-width="2"/>
+          <!-- Labels -->
+          <text x="50" y="15">P</text>
+          <text x="116" y="23">A</text>
+          <text x="225" y="36">S</text>
+          <text x="22" y="150">Q</text>
+          <text x="85" y="152">C</text>
+          <text x="245" y="150">R</text>
+          <text x="145" y="84">B</text>
+          <circle cx="84" cy="84" r="10" fill="#ffffff" stroke="#111827" stroke-width="1.1"/>
+          <text x="78" y="89" style="font-size:12px;">ア</text>
+          <circle cx="182" cy="92" r="10" fill="#ffffff" stroke="#111827" stroke-width="1.1"/>
+          <text x="176" y="97" style="font-size:12px;">イ</text>
+        </svg>
+        <div class="figure-caption">折れ線 ABC を境界とする 2つの土地 (ア), (イ)</div>
+      </div>
+    </div>
+    <details class="hint">
+      <summary>💡 ヒントを見る</summary>
+      <div class="details-body">
+        課題9の「四角形を三角形に直す考え方」を応用します！<br>
+        ① まず、折れ線の両端 <strong>A と C を線分で結びます</strong>。<br>
+        ② 次に、頂点 B を通り、線分 AC に平行な直線（<strong>AC // BD</strong>）をひき、辺 QR との交点を D とします。<br>
+        すると、<strong>△ABC と △ADC の面積が等しくなる</strong>ので、境界を線分 AD に変えても (ア) と (イ) の面積は変わりません！
+      </div>
+    </details>
+    <details class="answer">
+      <summary>✅ 解答・解説を見る</summary>
+      <div class="details-body">
+        <div class="figure-container" style="margin-top:0;">
+          <div class="figure-box">
+            <svg class="geom" width="275" height="165" viewBox="0 0 275 165">
+              <polygon points="55,20 35,135 90,135 140,80 120,28" fill="#fef3c7" stroke="none"/>
+              <polygon points="120,28 140,80 90,135 245,135 225,40" fill="#dbeafe" stroke="none"/>
+              <polygon points="55,20 225,40 245,135 35,135" fill="none" stroke="#111827" stroke-width="2"/>
+              <polyline points="120,28 140,80 90,135" fill="none" stroke="#111827" stroke-width="1.6"/>
+              <!-- Auxiliary AC -->
+              <line x1="120" y1="28" x2="90" y2="135" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,3"/>
+              <!-- Parallel BD -->
+              <line x1="140" y1="80" x2="124.6" y2="135" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <!-- New boundary AD -->
+              <line x1="120" y1="28" x2="124.6" y2="135" stroke="#b91c1c" stroke-width="2.2"/>
+              <circle cx="124.6" cy="135" r="3.5" fill="#b91c1c"/>
+              <text x="50" y="15">P</text>
+              <text x="116" y="23">A</text>
+              <text x="225" y="36">S</text>
+              <text x="22" y="150">Q</text>
+              <text x="85" y="152">C</text>
+              <text x="121" y="152" style="fill:#b91c1c;">D</text>
+              <text x="245" y="150">R</text>
+              <text x="145" y="84">B</text>
+            </svg>
+            <div class="figure-caption">AC // BD となるように辺 QR 上に点 D をとる（線分 AD が新しい境界）</div>
+          </div>
+        </div>
+        <div class="proof-box">
+          <strong>【点 D の決め方】</strong><br>
+          <strong>点 A と点 C を結び、点 B を通って線分 AC に平行な直線をひき、辺 QR との交点を D とする。</strong><br><br>
+          <strong>【面積が変わらない理由】</strong><br>
+          AC // BD より、底辺 AC が共通で高さが等しいので <strong>△ABC＝△ADC</strong>。<br>
+          ・新しい土地 (ア)（四角形PQDA）＝四角形PQCA＋△ADC＝四角形PQCA＋△ABC＝もとの土地 (ア)<br>
+          ・新しい土地 (イ)（四角形ADRS）＝四角形ACRS－△ADC＝四角形ACRS－△ABC＝もとの土地 (イ)<br>
+          したがって、境界を線分 AD にあらためても 2つの土地の面積は変わらない。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <footer>
+    中学校 2年 数学｜5章 図形の性質と証明（2節 平行四辺形 ①〜④）演習問題シート
+  </footer>
+</div>
+</body>
+</html>
