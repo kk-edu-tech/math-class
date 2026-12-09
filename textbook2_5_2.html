@@ -405,53 +405,95 @@
       <a href="#top" class="back-to-top">▲ 目次へ戻る</a>
     </div>
     <div class="problem-text">
-      下の図の ▱ABCD（対角線の交点を O とする）で、x, y の値をそれぞれ求めなさい。
+      下の図の ▱ABCD で、<strong>AB // GH, AD // EF</strong> とします。このとき、図の x, y の値、∠a, ∠b の大きさを、それぞれ求めなさい。
     </div>
     <div class="figure-container">
       <div class="figure-box">
-        <svg class="geom" width="240" height="150" viewBox="0 0 240 150">
-          <polygon points="75,25 215,25 165,125 25,125" fill="none" stroke="#111827" stroke-width="2"/>
-          <text class="len" x="135" y="18">6cm</text>
-          <text class="len" x="85" y="142">x cm</text>
-          <text class="deg" x="45" y="116">65°</text>
-          <text class="deg" x="180" y="45">y°</text>
-          <text x="64" y="20">A</text>
-          <text x="12" y="132">B</text>
-          <text x="170" y="132">C</text>
-          <text x="220" y="24">D</text>
+        <svg class="geom" width="320" height="205" viewBox="0 0 320 205">
+          <!-- Parallelogram ABCD: A(65,42), D(245,42), C(285,162), B(105,162) -->
+          <!-- Parallel lines: EF at y=87 (ratio 0.375 from top: E(80,87), F(260,87)) -->
+          <!-- GH at offset +72 from AB: G(137,42), H(177,162), intersection P(152,87) -->
+          <polygon points="65,42 245,42 285,162 105,162" fill="none" stroke="#111827" stroke-width="2"/>
+          <line x1="80" y1="87" x2="260" y2="87" stroke="#111827" stroke-width="1.6"/>
+          <line x1="137" y1="42" x2="177" y2="162" stroke="#111827" stroke-width="1.6"/>
+
+          <!-- Dashed arcs for lengths -->
+          <!-- AD = 10cm -->
+          <path d="M 65,42 Q 155,14 245,42" fill="none" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <rect x="134" y="12" width="42" height="16" fill="#f9fafb"/>
+          <text class="len" x="137" y="25">10cm</text>
+
+          <!-- AB = 8cm -->
+          <path d="M 65,42 Q 52,108 105,162" fill="none" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <rect x="26" y="96" width="35" height="16" fill="#f9fafb"/>
+          <text class="len" x="28" y="109">8cm</text>
+
+          <!-- DF = 3cm -->
+          <path d="M 245,42 Q 266,62 260,87" fill="none" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <text class="len" x="264" y="67">3cm</text>
+
+          <!-- BH = 4cm -->
+          <path d="M 105,162 Q 141,178 177,162" fill="none" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <text class="len" x="128" y="186">4cm</text>
+
+          <!-- EP = x cm -->
+          <path d="M 80,87 Q 116,102 152,87" fill="none" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <text class="len" x="100" y="110">x cm</text>
+
+          <!-- PH = y cm -->
+          <path d="M 152,87 Q 182,122 177,162" fill="none" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <text class="len" x="180" y="132">y cm</text>
+
+          <!-- Angle arcs and labels -->
+          <!-- ∠A = 70° -->
+          <path d="M 84,42 A 19,19 0 0,1 71,60" fill="none" stroke="#1d4ed8" stroke-width="1.4"/>
+          <text class="deg" x="84" y="63">70°</text>
+
+          <!-- ∠a = ∠EPG -->
+          <path d="M 134,87 A 18,18 0 0,1 146,70" fill="none" stroke="#1d4ed8" stroke-width="1.4"/>
+          <text class="deg" x="123" y="79" style="font-style:italic;">a</text>
+
+          <!-- ∠b = ∠EFC -->
+          <path d="M 242,87 A 18,18 0 0,0 266,104" fill="none" stroke="#1d4ed8" stroke-width="1.4"/>
+          <text class="deg" x="242" y="115" style="font-style:italic;">b</text>
+
+          <!-- Vertex Labels -->
+          <text x="50" y="39">A</text>
+          <text x="249" y="39">D</text>
+          <text x="92" y="177">B</text>
+          <text x="288" y="175">C</text>
+          <text x="64" y="92">E</text>
+          <text x="265" y="92">F</text>
+          <text x="131" y="35">G</text>
+          <text x="177" y="177">H</text>
+          <text x="156" y="82">P</text>
         </svg>
-        <div class="figure-caption">(1) AD＝6cm, ∠B＝65°</div>
-      </div>
-      <div class="figure-box">
-        <svg class="geom" width="240" height="150" viewBox="0 0 240 150">
-          <polygon points="75,25 215,25 165,125 25,125" fill="none" stroke="#111827" stroke-width="2"/>
-          <line x1="75" y1="25" x2="165" y2="125" stroke="#2563eb" stroke-width="1.6"/>
-          <line x1="25" y1="125" x2="215" y2="25" stroke="#2563eb" stroke-width="1.6"/>
-          <text class="len" x="72" y="62">4cm</text>
-          <text class="len" x="148" y="102">x cm</text>
-          <text class="deg" x="95" y="42">35°</text>
-          <text class="deg" x="128" y="118">y°</text>
-          <text x="64" y="20">A</text>
-          <text x="12" y="132">B</text>
-          <text x="170" y="132">C</text>
-          <text x="220" y="24">D</text>
-          <text x="116" y="62">O</text>
-        </svg>
-        <div class="figure-caption">(2) AO＝4cm, ∠DAC＝35°</div>
+        <div class="figure-caption">▱ABCD（AB // GH, AD // EF）</div>
       </div>
     </div>
     <details class="hint">
       <summary>💡 ヒントを見る</summary>
       <div class="details-body">
-        ・(1) 性質➊「2組の対辺はそれぞれ等しい」、性質❷「2組の対角はそれぞれ等しい」を使います。<br>
-        ・(2) 性質❸「対角線はそれぞれの中点で交わる」と、AD // BC の錯角が等しいことを使います。
+        AB // GH、AD // EF なので、中にできた 4つの小さな四角形（<strong>▱AEPG, ▱EBHP, ▱GPFD, ▱PHCF</strong>）もすべて平行四辺形になります！<br>
+        ・<strong>x</strong>：▱EBHP の対辺より <strong>EP＝BH</strong> です。<br>
+        ・<strong>y</strong>：AB＝8cm で、▱GPFD の対辺より PF の長さ（＝DF＝3cm）がわかります。EB＝8－3＝5cm となり、▱EBHP の対辺より <strong>PH＝EB</strong> です。<br>
+        ・<strong>∠a</strong>：▱AEPG の対角は等しいので <strong>∠EPG＝∠A</strong> です。<br>
+        ・<strong>∠b</strong>：AD // EF より同位角は等しく ∠EFC＝∠D となり、▱ABCD で AD // BC より ∠A＋∠D＝180° であることを使います。
       </div>
     </details>
     <details class="answer">
       <summary>✅ 解答・解説を見る</summary>
       <div class="details-body">
-        <strong>(1) x＝6, y＝65</strong>（BC＝AD＝6cm, ∠D＝∠B＝65°）<br>
-        <strong>(2) x＝4, y＝35</strong>（CO＝AO＝4cm, AD // BC の錯角より ∠ACB＝∠DAC＝35°）
+        <ul>
+          <li><strong>x＝4</strong><br>
+          （2組の対辺がそれぞれ平行なので四角形EBHP は平行四辺形。対辺は等しいので EP＝BH＝4cm）</li>
+          <li><strong>y＝5</strong><br>
+          （四角形GPFD は平行四辺形より GP＝DF＝3cm。また、▱ABCD の対辺より GH＝AB＝8cm なので、PH＝GH－GP＝8－3＝5cm）</li>
+          <li><strong>∠a＝70°</strong><br>
+          （四角形AEPG は平行四辺形であり、対角は等しいので ∠a＝∠A＝70°）</li>
+          <li><strong>∠b＝110°</strong><br>
+          （▱ABCD で AB // DC より同側内角の和は 180° なので ∠D＝180°－70°＝110°。さらに AD // EF より同位角は等しいので ∠b＝∠D＝110°）</li>
+        </ul>
       </div>
     </details>
   </div>
