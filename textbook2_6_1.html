@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中2数学 第6章1節 場合の数と確率（課題1〜課題16）</title>
+<style>
+  :root {
+    --navy: #1e3a8a;
+    --blue: #2563eb;
+    --blue-bg: #eff6ff;
+    --teal: #0d9488;
+    --teal-bg: #f0fdfa;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --orange: #ea580c;
+    --orange-bg: #fff7ed;
+    --red: #dc2626;
+    --text-dark: #1e293b;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --bg: #f8fafc;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text-dark);
+    line-height: 1.75;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Header & Controls */
+  header {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: #fff;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+  }
+  header .sub {
+    font-size: 0.95rem;
+    opacity: 0.92;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.7rem;
+    letter-spacing: 0.04em;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: 0.86rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .btn-hint-all {
+    background-color: var(--amber);
+    color: #fff;
+  }
+  .btn-hint-all:hover {
+    background-color: #b45309;
+  }
+  .btn-ans-all {
+    background-color: var(--teal);
+    color: #fff;
+  }
+  .btn-ans-all:hover {
+    background-color: #0f766e;
+  }
+  .btn-hide-all {
+    background-color: #fff;
+    color: var(--text-dark);
+    border: 1.5px solid var(--border);
+  }
+  .btn-hide-all:hover {
+    background-color: #f1f5f9;
+  }
+  .btn-print {
+    background-color: var(--navy);
+    color: #fff;
+  }
+  .btn-print:hover {
+    background-color: var(--blue);
+  }
+
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin: 14px auto 0;
+    max-width: 960px;
+    padding: 0 12px;
+  }
+  .nav-pills a {
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--navy);
+    border: 1px solid var(--border);
+  }
+  .nav-pills a:hover {
+    background: var(--blue-bg);
+    border-color: var(--blue);
+  }
+
+  main {
+    max-width: 960px;
+    margin: 20px auto 60px;
+    padding: 0 16px;
+  }
+
+  /* Lesson Period Banner */
+  .period-section {
+    margin-top: 32px;
+  }
+  .period-header {
+    background: #fff;
+    border-left: 6px solid var(--teal);
+    border-radius: 8px;
+    padding: 13px 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .period-badge {
+    background: var(--navy);
+    color: #fff;
+    font-weight: bold;
+    font-size: 0.88rem;
+    padding: 4px 12px;
+    border-radius: 6px;
+  }
+  .period-goal {
+    font-size: 1.12rem;
+    font-weight: bold;
+    color: var(--navy);
+  }
+
+  /* Task Card */
+  .task-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    break-inside: avoid;
+  }
+  .task-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 2px solid var(--blue-bg);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .task-title-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .task-badge {
+    background: var(--orange);
+    color: #fff;
+    font-weight: bold;
+    font-size: 0.95rem;
+    padding: 3px 12px;
+    border-radius: 6px;
+  }
+  .task-ref {
+    background: var(--blue-bg);
+    color: var(--blue);
+    border: 1px solid #bfdbfe;
+    font-weight: bold;
+    font-size: 0.84rem;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .task-subtitle {
+    font-weight: bold;
+    font-size: 1.05rem;
+    color: var(--text-dark);
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .hint-toggle-btn {
+    background: var(--amber-bg);
+    color: #b45309;
+    border: 1.5px solid var(--amber);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .hint-toggle-btn:hover {
+    background: var(--amber);
+    color: #fff;
+  }
+  .ans-toggle-btn {
+    background: var(--teal-bg);
+    color: #0f766e;
+    border: 1.5px solid var(--teal);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .ans-toggle-btn:hover {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  .problem-body {
+    font-size: 1.02rem;
+    margin-bottom: 10px;
+  }
+  .sub-q-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 10px 0 0;
+  }
+  .sub-q-list li {
+    margin-bottom: 6px;
+    padding-left: 0.4em;
+  }
+
+  /* Vertical Fraction Styling */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    line-height: 1.1;
+    font-weight: bold;
+  }
+  .frac .num {
+    border-bottom: 1.8px solid currentColor;
+    padding: 0 5px 2px;
+    text-align: center;
+  }
+  .frac .den {
+    padding: 2px 5px 0;
+    text-align: center;
+  }
+
+  /* Custom Visual Diagrams */
+  .visual-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 12px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+  .choice-item {
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    text-align: center;
+    font-weight: bold;
+  }
+  .die-face {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    min-width: 36px;
+    height: 36px;
+    border: 2px solid var(--navy);
+    border-radius: 7px;
+    background: #fff;
+    font-size: 1.05rem;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .die-face.red {
+    color: var(--red);
+    border-color: var(--red);
+  }
+
+  /* Balls */
+  .ball-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+    font-weight: bold;
+  }
+  .ball {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    box-shadow: inset -3px -3px 6px rgba(0,0,0,0.25);
+  }
+  .ball.red { background: radial-gradient(circle at 30% 30%, #f87171, #dc2626); }
+  .ball.yellow { background: radial-gradient(circle at 30% 30%, #fde047, #eab308); }
+  .ball.blue { background: radial-gradient(circle at 30% 30%, #60a5fa, #2563eb); }
+
+  /* Cards */
+  .card-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .num-card {
+    width: 42px;
+    height: 58px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+  }
+  .num-card.orange { background: linear-gradient(145deg, #f97316, #ea580c); border: 2px solid #c2410c; }
+  .num-card.blue { background: linear-gradient(145deg, #3b82f6, #2563eb); border: 2px solid #1d4ed8; }
+
+  .trump-card {
+    width: 54px;
+    height: 76px;
+    background: #fff;
+    border: 2px solid #334155;
+    border-radius: 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.15rem;
+    line-height: 1.2;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  }
+  .trump-card.heart { color: var(--red); border-color: #fca5a5; }
+  .trump-card.club { color: #0f172a; }
+
+  /* Coins */
+  .coin {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.95rem;
+    border: 3px solid #b45309;
+    background: radial-gradient(circle at 35% 35%, #fcd34d, #d97706);
+    color: #451a03;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  }
+  .coin.tail {
+    background: radial-gradient(circle at 35% 35%, #fed7aa, #ea580c);
+    color: #fff;
+  }
+
+  /* Tables */
+  table.math-table {
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    background: #fff;
+    margin: 0 auto;
+  }
+  table.math-table th, table.math-table td {
+    border: 1px solid #94a3b8;
+    padding: 4px 8px;
+    text-align: center;
+  }
+  table.math-table th {
+    background: var(--navy);
+    color: #fff;
+  }
+  table.math-table td.diag {
+    background: #e2e8f0;
+  }
+  table.math-table td.hl-blue {
+    background: var(--blue-bg);
+    color: var(--blue);
+    font-weight: bold;
+  }
+  table.math-table td.hl-red {
+    background: var(--orange-bg);
+    color: var(--red);
+    font-weight: bold;
+  }
+
+  /* Hint Box & Answer Box */
+  .hint-box {
+    display: none;
+    margin-top: 12px;
+    background: var(--amber-bg);
+    border: 1.5px solid var(--amber);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .hint-box.show {
+    display: block;
+  }
+  .hint-label {
+    display: inline-block;
+    background: var(--amber);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+
+  .answer-box {
+    display: none;
+    margin-top: 12px;
+    background: var(--teal-bg);
+    border: 1.5px solid var(--teal);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .answer-box.show {
+    display: block;
+  }
+  .ans-label {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .ans-val {
+    color: var(--red);
+    font-weight: bold;
+    font-size: 1.12rem;
+  }
+
+  /* Print Styles */
+  @media print {
+    body {
+      background: #fff;
+      font-size: 10.5pt;
+    }
+    .toolbar, .nav-pills, .card-actions {
+      display: none !important;
+    }
+    header {
+      background: #fff !important;
+      color: #000 !important;
+      border-bottom: 2px solid #000;
+      box-shadow: none;
+      padding: 10px 0;
+    }
+    main {
+      max-width: 100%;
+      margin: 10px 0;
+      padding: 0;
+    }
+    .task-card {
+      box-shadow: none;
+      border: 1px solid #666;
+      page-break-inside: avoid;
+      margin-bottom: 14px;
+      padding: 14px;
+    }
+    .hint-box, .answer-box {
+      border: 1px dashed #666;
+      background: #f9f9f9 !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="sub">中学校 2年 数学 ｜ 第6章 確率　1節 場合の数と確率（全4時間構成）</div>
+  <h1>確率の求め方 演習ワークシート（課題1〜課題16）</h1>
+</header>
+
+<div class="toolbar">
+  <button class="btn btn-hint-all" onclick="toggleAllHints(true)">すべてのヒントを表示</button>
+  <button class="btn btn-ans-all" onclick="toggleAllAnswers(true)">すべての解答・解説を表示</button>
+  <button class="btn btn-hide-all" onclick="hideAll()">すべて隠す</button>
+  <button class="btn btn-print" onclick="window.print()">印刷する（A4対応）</button>
+</div>
+
+<nav class="nav-pills">
+  <a href="#period1">第1時：実験によらない確率（課題1〜5）</a>
+  <a href="#period2">第2時：場合の数と組み合わせ（課題6〜7）</a>
+  <a href="#period3">第3時：硬貨を投げる確率（課題8〜11）</a>
+  <a href="#period4">第4時：いろいろな確率（課題12〜16）</a>
+</nav>
+
+<main>
+
+  <!-- ==================== 第1時 ==================== -->
+  <section id="period1" class="period-section">
+    <div class="period-header">
+      <span class="period-badge">第 1 時 / 全 4 時間</span>
+      <span class="period-goal">【めあて】実験によらない確率の求め方を考えよう。</span>
+    </div>
+
+    <!-- 課題1 -->
+    <article class="task-card" id="task1">
+      <div class="task-head">
+        <div class="task-title-wrap">
+          <span class="task-badge">課題 1</span>
+          <span class="task-ref">導入問題</span>
+          <span class="task-subtitle">1つのさいころを投げるときの起こりやすさ</span>
+        </div>
+        <div class="card-actions">
+          <button class="hint-toggle-btn" onclick="toggleHint(this)">ヒントを見る</button>
+          <button class="ans-toggle-btn" onclick="toggleAnswer(this)">解答・解説を見る</button>
+        </div>
+      </div>
+      <div class="problem-body">
+        1つのさいころを投げるとき，次のようなことがらの起こりやすさを考えましょう。また，起こりやすい順に並べましょう。
+        <div class="visual-box">
+          <div class="choice-grid">
+            <div class="choice-item"><div class="die-face red">1</div><br>㋐ 1の目が出る</div>
+            <div class="choice-item"><div class="die-face">3〜6</div><br>㋑ 3以上の目が出る</div>
+            <div class="choice-item"><div class="die-face">2,4,6</div><br>㋒ 偶数の目が出る</div>
+            <div class="choice-item"><div class="die-face">1〜5</div><br>㋓ 6未満の目が出る</div>
+            <div class="choice-item"><div class="die-face">3,6</div><br>㋔ 3の倍数の目が出る</div>
+          </div>
+        </div>
+      </div>
+      <div class="hint-box">
+        <span class="hint-label">ヒント</span>
+        <p style="margin:0;">1〜6の6つの目のうち，㋐〜㋔それぞれの条件にあてはまる目が<strong>何通り</strong>あるかを書き出して比べてみよう！（「3以上」には3が入り，「6未満」には6は入らないよ）</p>
+      </div>
+      <div class="answer-box">
+        <span class="ans-label">解答・解説</span>
+        <p>さいころの目の出方は 1, 2, 3, 4, 5, 6 の6通りで，どの目が出ることも<strong>同様に確からしい</strong>。</p>
+        <ul>
+          <li>㋐ 1の目：{1} の <strong>1通り</strong>（確率 <span class="frac"><span class="num">1</span><span class="den">6</span></span>）</li>
+          <li>㋑ 3以上の目：{3, 4, 5, 6} の <strong>4通り</strong>（確率 <span class="frac"><span class="num">4</span><span class="den">6</span></span>＝<span class="frac"><span class="num">2</span><span class="den">3</span></span>）</li>
+          <li>㋒ 偶数の目：{2, 4, 6} の <strong>3通り</strong>（確率 <span class="frac"><span class="num">3</span><span class="den">6</span></span>＝<span class="frac"><span class="num">1</span><span class="den">2</span></span>）</li>
+          <li>㋓ 6未満の目：{1, 2, 3, 4, 5} の <strong>5通り</strong>（確率 <span class="frac"><span class="num">5</span><span class="den">6</span></span>）</li>
+          <li>㋔ 3の倍数の目：{3, 6} の <strong>2通り</strong>（確率 <span class="frac"><span class="num">2</span><span class="den">6</span></span>＝<span class="frac"><span class="num">1</span><span class="den">3</span></span>）</li>
+        </ul>
+        <p style="margin-bottom:0;"><strong>答え（起こりやすい順）：</strong> <span class="ans-val">㋓ → ㋑ → ㋒ → ㋔ → ㋐</span></p>
+      </div>
+    </article>
+
+    <!-- 課題2 -->
+    <article class="task-card" id="task2">
+      <div class="task-head">
+        <div class="task-title-wrap">
+          <span class="task-badge">課題 2</span>
+          <span class="task-ref">例 1</span>
+          <span class="task-subtitle">玉を取り出すときの確率</span>
+        </div>
+        <div class="card-actions">
+          <button class="hint-toggle-btn" onclick="toggleHint(this)">ヒントを見る</button>
+          <button class="ans-toggle-btn" onclick="toggleAnswer(this)">解答・解説を見る</button>
+        </div>
+      </div>
+      <div class="problem-body">
+        赤玉4個，黄玉2個，青玉3個がはいっている箱から玉を1個取り出すとき，赤玉が出る確率を求めなさい。
+        <div class="visual-box" style="flex-direction: column; align-items: flex-start; max-width: 340px; margin: 12px auto;">
+          <div class="ball-row">赤：<span class="ball red"></span><span class="ball red"></span><span class="ball red"></span><span class="ball red"></span>（4個）</div>
+          <div class="ball-row">黄：<span class="ball yellow"></span><span class="ball yellow"></span>（2個）</div>
+          <div class="ball-row">青：<span class="ball blue"></span><span class="ball blue"></span><span class="ball blue"></span>（3個）</div>
+        </div>
+      </div>
+      <div class="hint-box">
+        <span class="hint-label">ヒント</span>
+        <p style="margin:0;">同じ色の玉も1個ずつ区別して考えます。まず箱の中の玉が<strong>全部で何個</strong>あるか（＝分母）を確かめ，そのうち赤玉が何個あるか（＝分子）を分数にしよう！</p>
+      </div>
+      <div class="answer-box">
+        <span class="ans-label">解答・解説</span>
+        <p>
+          (ア) 玉が全部で 4＋2＋3＝<strong>9個</strong> あるから，玉の取り出し方は全部で <strong>9通り</strong> である。<br>
+          (イ) どの玉の取り出し方も，<strong>同様に確からしい</strong>。<br>
+          (ウ) 赤玉が出る場合は，<strong>4通り</strong> である。
+        </p>
+        <p style="margin-bottom:0;"><strong>答え：</strong> <span class="ans-val"><span class="frac"><span class="num">4</span><span class="den">9</span></span></span></p>
+      </div>
+    </article>
+
+    <!-- 課題3 -->
+    <article class="task-card" id="task3">
+      <div class="task-head">
+        <div class="task-title-wrap">
+          <span class="task-badge">課題 3</span>
+          <span class="task-ref">問 1</span>
+          <span class="task-subtitle">玉を取り出すときの確率（練習）</span>
+        </div>
+        <div class="card-actions">
+          <button class="hint-toggle-btn" onclick="toggleHint(this)">ヒントを見る</button>
+          <button class="ans-toggle-btn" onclick="toggleAnswer(this)">解答・解説を見る</button>
+        </div>
+      </div>
+      <div class="problem-body">
+        例1の箱（赤玉4個，黄玉2個，青玉3個）から玉を1個取り出すとき，次の確率を求めなさい。
+        <ul class="sub-q-list">
+          <li>(1) 青玉が出る確率</li>
+          <li>(2) 青玉または黄玉が出る確率</li>
+        </ul>
+      </div>
+      <div class="hint-box">
+        <span class="hint-label">ヒント</span>
+        <p style="margin:0;">分母は全部の玉の数（9通り）です。(1)は約分を忘れずに！ (2)「青玉または黄玉」は，青玉の個数と黄玉の個数を<strong>たし算</strong>した数が分子になります。</p>
+      </div>
+      <div class="answer-box">
+        <span class="ans-label">解答・解説</span>
+        <p>玉の取り出し方は全部で 9通り。</p>
+        <p>(1) 青玉は 3個 あるので，確率は <span class="frac"><span class="num">3</span><span class="den">9</span></span> ＝ <span class="ans-val"><span class="frac"><span class="num">1</span><span class="den">3</span></span></span></p>
+        <p style="margin-bottom:0;">(2) 青玉（3個）または黄玉（2個）が出る場合は 3＋2＝5通り あるので，確率は <span class="ans-val"><span class="frac"><span class="num">5</span><span class="den">9</span></span></span></p>
+      </div>
+    </article>
+
+    <!-- 課題4 -->
+    <article class="task-card" id="task4">
+      <div class="task-head">
+        <div class="task-title-wrap">
+          <span class="task-badge">課題 4</span>
+          <span class="task-ref">問 2</span>
+          <span class="task-subtitle">必ず起こる・決して起こらない確率</span>
+        </div>
+        <div class="card-actions">
+          <button class="hint-toggle-btn" onclick="toggleHint(this)">ヒントを見る</button>
+          <button class="ans-toggle-btn" onclick="toggleAnswer(this)">解答・解説を見る</button>
+        </div>
+      </div>
+      <div class="problem-body">
+        1つのさいころを投げるとき，次の確率を求めなさい。
+        <ul class="sub-q-list">
+          <li>(1) 6以下の目が出る確率</li>
+          <li>(2) 7以上の目が出る確率</li>
+        </ul>
+      </div>
+      <div class="hint-box">
+        <span class="hint-label">ヒント</span>
+        <p style="margin:0;">さいころの目は 1, 2, 3, 4, 5, 6 だけです。(1)<strong>必ず起こる</strong>ことがらの確率と，(2)<strong>決して起こらない</strong>ことがらの確率はどんな値になるか思い出そう！</p>
+      </div>
+      <div class="answer-box">
+        <span class="ans-label">解答・解説</span>
+        <p>(1) 1〜6の目はすべて6以下なので，6通りすべて当てはまる（必ず起こる）。確率は <span class="frac"><span class="num">6</span><span class="den">6</span></span> ＝ <span class="ans-val">1</span></p>
+        <p style="margin-bottom:0;">(2) 7以上の目は1つもないので，0通り（決して起こらない）。確率は <span class="frac"><span class="num">0</span><span class="den">6</span></span> ＝ <span class="ans-val">0</span></p>
+      </div>
+    </article>
+
+    <!-- 課題5 -->
+    <article class="task-card" id="task5">
+      <div class="task-head">
+        <div class="task-title-wrap">
+          <span class="task-badge">課題 5</span>
+          <span class="task-ref">問題 2</span>
+          <span class="task-subtitle">8枚のカードから1枚取り出す確率</span>
+        </div>
+        <div class="card-actions">
+          <button class="hint-toggle-btn" onclick="toggleHint(this)">ヒントを見る</button>
+          <button class="ans-toggle-btn" onclick="toggleAnswer(this)">解答・解説を見る</button>
+        </div>
+      </div>
+      <div class="problem-body">
+        下のような8枚のカードがあります。この8枚のカードを箱に入れて，そこから1枚のカードを取り出すとき，次の確率を求めなさい。
+        <div class="visual-box">
+          <div class="card-row">
+            <div class="num-card orange">1</div>
+            <div class="num-card orange">2</div>
+            <div class="num-card orange">3</div>
+            <div class="num-card orange">4</div>
+            <div class="num-card orange">5</div>
+            <div class="num-card orange">6</div>
+            <div class="num-card orange">7</div>
+            <div class="num-card orange">8</div>
+          </div>
+        </div>
+        <ul class="sub-q-list">
+          <li>(1) カードに書かれた数が8の約数である確率</li>
+          <li>(2) カードに書かれた数が9である確率</li>
+        </ul>
+      </div>
+      <div class="hint-box">
+        <span class="hint-label">ヒント</span>
+        <p style="margin:0;">(1) 8をわりきることができる数（<strong>8の約数</strong>）をすべて書き出してみよう（1と8自身も忘れずに！）。(2) 1〜8のカードの中に「9」はあるかな？</p>
+      </div>
+      <div class="answer-box">
+        <span class="ans-label">解答・解説</span>
+        <p>カードの取り出し方は全部で 8通り。</p>
+        <p>(1) 8の約数は 1, 2, 4, 8 の <strong>4通り</strong>。よって確率は <span class="frac"><span class="num">4</span><span class="den">8</span></span> ＝ <span class="ans-val"><span class="frac"><span class="num">1</span><span class="den">2</span></span></span></p>
+        <p style="margin-bottom:0;">(2) 9のカードはないので <strong>0通り</strong>。よって確率は <span class="ans-val">0</span></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== 第2時 ==================== -->
+  <section id="period2" class="period-section">
+    <div class="period-header">
+      <span class="period-badge">第 2 時 / 全 4 時間</span>
+      <span class="period-goal">【めあて】場合の数を、もれや重なりがないように数えよう。</span>
+    </div>
+
+    <!-- 課題6 -->
+    <article class="task-card" id="task6">
+      <div class="task-head">
+        <div class="task-title-wrap">
+          <span class="task-badge">課題 6</span>
+          <span class="task-ref">問 1</span>
+          <span class="task-subtitle">4冊から2冊の本を選ぶ選び方（組み合わせ）</span>
+        </div>
+        <div class="card-actions">
+          <button class="hint-toggle-btn" onclick="toggleHint(this)">ヒントを見る</button>
+          <button class="ans-toggle-btn" onclick="toggleAnswer(this)">解答・解説を見る</button>
+        </div>
+      </div>
+      <div class="problem-body">
+        A, B, C, D の4冊から2冊の本を選ぶとき，その選び方は全部で何通りありますか。
+        <div class="visual-box">
+          <div>
+            <div style="font-size:0.85rem; font-weight:bold; margin-bottom:4px; text-align:center;">【表で整理する例】</div>
+            <table class="math-table">
+              <tr><th>＼</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+              <tr><th>A</th><td class="diag"></td><td class="hl-blue">○</td><td class="hl-blue">○</td><td class="hl-blue">○</td></tr>
+              <tr><th>B</th><td class="diag"></td><td class="diag"></td><td class="hl-blue">○</td><td class="hl-blue">○</td></tr>
+              <tr><th>C</th><td class="diag"></td><td class="diag"></td><td class="diag"></td><td class="hl-blue">○</td></tr>
+              <tr><th>D</th><td class="diag"></td><td class="diag"></td><td class="diag"></td><td class="diag"></td></tr>
+            </table>
+          </div>
+          <div style="max-width: 360px; font-size:0.92rem;">
+            <strong>【考え方】</strong><br>
+            {A, B} と {B, A} は同じ選び方なので，重なりを省いて数えます。<br>
+            ・A を選ぶとき：B, C, D の 3通り<br>
+            ・B を選ぶとき：C, D の 2通り<br>
+            ・C を選ぶとき：D の 1通り
+          </div>
+        </div>
+      </div>
+      <div class="hint-box">
+        <span class="hint-label">ヒント</span>
+        <p style="margin:0;">「AとBを選ぶ」と「BとAを選ぶ」は<strong>同じ組み合わせ</strong>なので，1通りとして数えます。表の右上にある○の数を数えてみよう！</p>
+      </div>
+      <div class="answer-box">
+        <span class="ans-label">解答・解説</span>
+        <p>{A, B}, {A, C}, {A, D}, {B, C}, {B, D}, {C, D} の 3＋2＋1＝6通り。</p>
+        <p style="margin-bottom:0;"><strong>答え：</strong> <span class="ans-val">6通り</span></p>
+      </div>
+    </article>
+
+    <!-- 課題7 -->
+    <article class="task-card" id="task7">
+      <div class="task-head">
+        <div class="task-title-wrap">
+          <span class="task-badge">課題 7</span>
+          <span class="task-ref">問 2</span>
+          <span class="task-subtitle">6チームの総当たり戦の試合数</span>
+        </div>
+        <div class="card-actions">
+          <button class="hint-toggle-btn" onclick="toggleHint(this)">ヒントを見る</button>
+          <button class="ans-toggle-btn" onclick="toggleAnswer(this)">解答・解説を見る</button>
+        </div>
+      </div>
+      <div class="problem-body">
+        サッカーの試合で，A, B, C, D, E, F の6チームが，それぞれ1回ずつ対戦するとき，全部で何試合になりますか。
+      </div>
+      <div class="hint-box">
+        <span class="hint-label">ヒント</span>
+        <p style="margin:0;">課題6と同じ考え方です！「A対B」と「B対A」は同じ1試合なので，6チームから2チームを選ぶ組み合わせを数えます。Aの対戦相手は5チーム，Bの残りの対戦相手は4チーム……と順に足していこう。</p>
+      </div>
+      <div class="answer-box">
+        <span class="ans-label">解答・解説</span>
+        <p>6チームから2チームを選ぶ組み合わせと同じなので，重なりを省いて数えると：</p>
+        <p>・A の対戦相手：B, C, D, E, F の 5試合<br>
+           ・B の対戦相手（A以外）：C, D, E, F の 4試合<br>
+           ・C の対戦相手：3試合　・D：2試合　・E：1試合</p>
+        <p>合計： 5＋4＋3＋2＋1 ＝ 15試合</p>
+        <p style="margin-bottom:0;"><strong>答え：</strong> <span class="ans-val">15試合</span></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== 第3時 ==================== -->
+  <section id="period3" class="period-section">
+    <div class="period-header">
+      <span class="period-badge">第 3 時 / 全 4 時間</span>
+      <span class="period-goal">【めあて】硬貨を投げる時の確率について考えよう。</span>
+    </div>
+
+    <!-- 課題8 -->
+    <article class="task-card" id="task8">
+      <div class="task-head">
+        <div class="task-title-wrap">
+          <span class="task-badge">課題 8</span>
+          <span class="task-ref">例題 1</span>
+          <span class="task-subtitle">2枚の硬貨を投げるときの確率</span>
+        </div>
+        <div class="card-actions">
+          <button class="hint-toggle-btn" onclick="toggleHint(this)">ヒントを見る</button>
+          <button class="ans-toggle-btn" onclick="toggleAnswer(this)">解答・解説を見る</button>
+        </div>
+      </div>
+      <div class="problem-body">
+        2枚の硬貨を同時に投げるとき，1枚は表で1枚は裏となる確率を求めなさい。
+        <div class="visual-box">
+          <div style="text-align:center;"><div class="coin">表</div><div style="font-size:0.85rem; margin-top:4px;">表</div></div>
+          <div style="text-align:center;"><div class="coin tail">10</div><div style="font-size:0.85rem; margin-top:4px;">裏</div></div>
+        </div>
+      </div>
+      <div class="hint-box">
+        <span class="hint-label">ヒント</span>
+        <p style="margin:0;">2枚の硬貨を<strong>「1枚目（A）」「2枚目（B）」と区別して</strong>考えるのが最大のポイント！<br>
+        (表, 裏) と (裏, 表) は別の出方として数えるので，全部で4通りになります。</p>
+      </div>
+      <div class="answer-box">
+        <span class="ans-label">解答・解説</span>
+        <p>2枚の硬貨を A, B と区別して考えると，表・裏の出方は次の <strong>4通り</strong> あり，どれも同様に確からしい。</p>
+        <p>(表, 表)，<strong style="color:var(--red);">(表, 裏)，(裏, 表)</strong>，(裏, 裏)</p>
+        <p style="margin-bottom:0;">1枚は表で1枚は裏となるのは <strong>2通り</strong> なので，確率は <span class="frac"><span class="num">2</span><span class="den">4</span></span> ＝ <span class="ans-val"><span class="frac"><span class="num">1</span><span class="den">2</span></span></span></p>
+      </div>
+    </article>
+
+    <!-- 課題9 -->
+    <article class="task-card" id="task9">
+      <div class="task-head">
+        <div class="task-title-wrap">
+          <span class="task-badge">課題 9</span>
+          <span class="task-ref">問 3</span>
+          <span class="task-subtitle">2枚の硬貨を同時に投げるときの確率（練習）</span>
+        </div>
+        <div class="card-actions">
+          <button class="hint-toggle-btn" onclick="toggleHint(this)">ヒントを見る</button>
+          <button class="ans-toggle-btn" onclick="toggleAnswer(this)">解答・解説を見る</button>
+        </div>
+      </div>
+      <div class="problem-body">
+        2枚の硬貨を同時に投げるとき，2枚とも表となる確率を求めなさい。
+      </div>
+      <div class="hint-box">
+        <span class="hint-label">ヒント</span>
+        <p style="margin:0;">課題8と同じ4通り {(表, 表), (表, 裏), (裏, 表), (裏, 裏)} のうち，「2枚とも表」になるのは何通りあるかな？</p>
+      </div>
+      <div class="answer-box">
+        <span class="ans-label">解答・解説</span>
+        <p>全4通り： <strong style="color:var(--red);">(表, 表)</strong>，(表, 裏)，(裏, 表)，(裏, 裏)</p>
+        <p style="margin-bottom:0;">2枚とも表となるのは <strong>1通り</strong> なので，確率は <span class="ans-val"><span class="frac"><span class="num">1</span><span class="den">4</span></span></span></p>
+      </div>
+    </article>
+
+    <!-- 課題10 -->
+    <article class="task-card" id="task10">
+      <div class="task-head">
+        <div class="task-title-wrap">
+          <span class="task-badge">課題 10</span>
+          <span class="task-ref">例題 2</span>
+          <span class="task-subtitle">3枚の硬貨を投げるときの確率</span>
+        </div>
+        <div class="card-actions">
+          <button class="hint-toggle-btn" onclick="toggleHint(this)">ヒントを見る</button>
+          <button class="ans-toggle-btn" onclick="toggleAnswer(this)">解答・解説を見る</button>
+        </div>
+      </div>
+      <div class="problem-body">
+        3枚の硬貨を同時に投げるとき，少なくとも2枚は表となる確率を求めなさい。
+        <div class="visual-box">
+          <div class="coin">表</div>
+          <div class="coin tail">10</div>
+          <div class="coin">表</div>
+        </div>
+      </div>
+      <div class="hint-box">
+        <span class="hint-label">ヒント</span>
+        <p style="margin:0;">3枚の硬貨を A, B, C と区別して<strong>樹形図</strong>をかくと，全部で 2×2×2＝8通り になります。<br>
+        また，<strong>「少なくとも2枚は表」</strong>とは，<strong>「表が2枚 または 表が3枚（全部表）」</strong>という意味だよ！</p>
+      </div>
+      <div class="answer-box">
+        <span class="ans-label">解答・解説</span>
+        <p>3枚の硬貨を A, B, C と区別して樹形図をかくと，表・裏の出方は全部で <strong>8通り</strong> ある。</p>
+        <p><strong style="color:var(--red);">(表,表,表)，(表,表,裏)，(表,裏,表)</strong>，(表,裏,裏)，<strong style="color:var(--red);">(裏,表,表)</strong>，(裏,表,裏)，(裏,裏,表)，(裏,裏,裏)</p>
+        <p>「少なくとも2枚は表」とは <strong>「表が2枚または3枚」</strong> という意味なので，当てはまるのは <strong>4通り</strong>。</p>
+        <p style="margin-bottom:0;">よって確率は <span class="frac"><span class="num">4</span><span class="den">8</span></span> ＝ <span class="ans-val"><span class="frac"><span class="num">1</span><span class="den">2</span></span></span></p>
+      </div>
+    </article>
+
+    <!-- 課題11 -->
+    <article class="task-card" id="task11">
+      <div class="task-head">
+        <div class="task-title-wrap">
+          <span class="task-badge">課題 11</span>
+          <span class="task-ref">問 4</span>
+          <span class="task-subtitle">3枚の硬貨を同時に投げるときの確率（練習）</span>
+        </div>
+        <div class="card-actions">
+          <button class="hint-toggle-btn" onclick="toggleHint(this)">ヒントを見る</button>
+          <button class="ans-toggle-btn" onclick="toggleAnswer(this)">解答・解説を見る</button>
+        </div>
+      </div>
+      <div class="problem-body">
+        3枚の硬貨を同時に投げるとき，次の確率を求めなさい。
+        <ul class="sub-q-list">
+          <li>(1) 3枚とも裏となる確率</li>
+          <li>(2) 少なくとも1枚は表となる確率</li>
+        </ul>
+      </div>
+      <div class="hint-box">
+        <span class="hint-label">ヒント</span>
+        <p style="margin:0;">(1) 全8通りのうち，(裏, 裏, 裏) になるのは何通り？<br>
+        (2) 「少なくとも1枚は表」とは，(1)の「3枚とも裏」<strong>以外すべて</strong>のこと！ <strong>1 － (1)の確率</strong> で一瞬で計算できます。</p>
+      </div>
+      <div class="answer-box">
+        <span class="ans-label">解答・解説</span>
+        <p>目の出方は全部で 8通り。</p>
+        <p>(1) 3枚とも裏となるのは (裏, 裏, 裏) の <strong>1通り</strong> だけなので，確率は <span class="ans-val"><span class="frac"><span class="num">1</span><span class="den">8</span></span></span></p>
+        <p style="margin-bottom:0;">(2) 「少なくとも1枚は表」は「3枚とも裏でない」ことと同じなので，全体の 1 から (1) の確率を引く：<br>
+           1 － <span class="frac"><span class="num">1</span><span class="den">8</span></span> ＝ <span class="ans-val"><span class="frac"><span class="num">7</span><span class="den">8</span></span></span>　（直接数えても 7通り なので <span class="frac"><span class="num">7</span><span class="den">8</span></span>）</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== 第4時（課題12〜16を番号順に配置） ==================== -->
+  <section id="period4" class="period-section">
+    <div class="period-header">
+      <span class="period-badge">第 4 時 / 全 4 時間</span>
+      <span class="period-goal">【めあて】いろいろな確率（並べ方・さいころ・組み合わせ）の求め方をマスターしよう。</span>
+    </div>
+
+    <!-- 課題12 -->
+    <article class="task-card" id="task12">
+      <div class="task-head">
+        <div class="task-title-wrap">
+          <span class="task-badge">課題 12</span>
+          <span class="task-ref">問 5</span>
+          <span class="task-subtitle">3枚のカードから3けたの整数をつくる確率</span>
+        </div>
+        <div class="card-actions">
+          <button class="hint-toggle-btn" onclick="toggleHint(this)">ヒントを見る</button>
+          <button class="ans-toggle-btn" onclick="toggleAnswer(this)">解答・解説を見る</button>
+        </div>
+      </div>
+      <div class="problem-body">
+        下のような3枚のカードがあります。この3枚のカードを箱に入れて，そこから1枚ずつ取り出し，取り出した順に左から右に並べて3けたの整数をつくります。この整数が偶数となる確率を求めなさい。
+        <div class="visual-box">
+          <div class="card-row">
+            <div class="num-card blue">1</div>
+            <div class="num-card blue">2</div>
+            <div class="num-card blue">3</div>
+          </div>
+        </div>
+      </div>
+      <div class="hint-box">
+        <span class="hint-label">ヒント</span>
+        <p style="margin:0;">1枚ずつ並べて3けたの整数をつくるので，<strong>順番を区別</strong>します（123と132は別の数）。樹形図をかいて6通りの整数をすべて書き出し，<strong>一の位が偶数（2）</strong>になるものを探そう！</p>
+      </div>
+      <div class="answer-box">
+        <span class="ans-label">解答・解説</span>
+        <p>1枚ずつ取り出して並べるので順序を区別する。できる3けたの整数は全部で <strong>6通り</strong>：</p>
+        <p>123，<strong style="color:var(--red);">132</strong>，213，231，<strong style="color:var(--red);">312</strong>，321</p>
+        <p>このうち偶数となる（一の位が2になる）のは 132，312 の <strong>2通り</strong>。</p>
+        <p style="margin-bottom:0;">よって確率は <span class="frac"><span class="num">2</span><span class="den">6</span></span> ＝ <span class="ans-val"><span class="frac"><span class="num">1</span><span class="den">3</span></span></span></p>
+      </div>
+    </article>
+
+    <!-- 課題13 -->
+    <article class="task-card" id="task13">
+      <div class="task-head">
+        <div class="task-title-wrap">
+          <span class="task-badge">課題 13</span>
+          <span class="task-ref">例題 3</span>
+          <span class="task-subtitle">2つのさいころを投げるときの確率</span>
+        </div>
+        <div class="card-actions">
+          <button class="hint-toggle-btn" onclick="toggleHint(this)">ヒントを見る</button>
+          <button class="ans-toggle-btn" onclick="toggleAnswer(this)">解答・解説を見る</button>
+        </div>
+      </div>
+      <div class="problem-body">
+        2つのさいころを同時に投げるとき，次の確率を求めなさい。
+        <ul class="sub-q-list">
+          <li>(1) 同じ目が出る確率</li>
+          <li>(2) 違った目が出る確率</li>
+        </ul>
+      </div>
+      <div class="hint-box">
+        <span class="hint-label">ヒント</span>
+        <p style="margin:0;">2つのさいころは<strong>「大・小」と区別</strong>し，6×6＝<strong>36通り</strong>の表をかいて考えます。<br>
+        (1) ゾロ目 (1,1), (2,2)… は何通り？<br>
+        (2) 「違った目」は「同じ目が出ない」ことなので，<strong>1 － (1)の確率</strong> で求めよう！</p>
+      </div>
+      <div class="answer-box">
+        <span class="ans-label">解答・解説</span>
+        <p>2つのさいころを大・小に区別すると，目の出方は全部で 6×6＝<strong>36通り</strong>。</p>
+        <table class="math-table" style="margin-bottom:10px;">
+          <tr><th>大＼小</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+          <tr><th>1</th><td class="hl-red">(1,1)</td><td>(1,2)</td><td>(1,3)</td><td>(1,4)</td><td>(1,5)</td><td>(1,6)</td></tr>
+          <tr><th>2</th><td>(2,1)</td><td class="hl-red">(2,2)</td><td>(2,3)</td><td>(2,4)</td><td>(2,5)</td><td>(2,6)</td></tr>
+          <tr><th>3</th><td>(3,1)</td><td>(3,2)</td><td class="hl-red">(3,3)</td><td>(3,4)</td><td>(3,5)</td><td>(3,6)</td></tr>
+          <tr><th>4</th><td>(4,1)</td><td>(4,2)</td><td>(4,3)</td><td class="hl-red">(4,4)</td><td>(4,5)</td><td>(4,6)</td></tr>
+          <tr><th>5</th><td>(5,1)</td><td>(5,2)</td><td>(5,3)</td><td>(5,4)</td><td class="hl-red">(5,5)</td><td>(5,6)</td></tr>
+          <tr><th>6</th><td>(6,1)</td><td>(6,2)</td><td>(6,3)</td><td>(6,4)</td><td>(6,5)</td><td class="hl-red">(6,6)</td></tr>
+        </table>
+        <p>(1) 同じ目が出るのは (1,1), (2,2), (3,3), (4,4), (5,5), (6,6) の <strong>6通り</strong>。<br>
+           よって確率は <span class="frac"><span class="num">6</span><span class="den">36</span></span> ＝ <span class="ans-val"><span class="frac"><span class="num">1</span><span class="den">6</span></span></span></p>
+        <p style="margin-bottom:0;">(2) 「違った目が出る」＝「同じ目が出ない」ことと同じなので，全体の 1 から (1) の確率を引く：<br>
+           1 － <span class="frac"><span class="num">1</span><span class="den">6</span></span> ＝ <span class="ans-val"><span class="frac"><span class="num">5</span><span class="den">6</span></span></span></p>
+      </div>
+    </article>
+
+    <!-- 課題14 -->
+    <article class="task-card" id="task14">
+      <div class="task-head">
+        <div class="task-title-wrap">
+          <span class="task-badge">課題 14</span>
+          <span class="task-ref">問 6</span>
+          <span class="task-subtitle">2つのさいころの目の数の和に関する確率</span>
+        </div>
+        <div class="card-actions">
+          <button class="hint-toggle-btn" onclick="toggleHint(this)">ヒントを見る</button>
+          <button class="ans-toggle-btn" onclick="toggleAnswer(this)">解答・解説を見る</button>
+        </div>
+      </div>
+      <div class="problem-body">
+        2つのさいころを同時に投げるとき，次の確率を求めなさい。
+        <ul class="sub-q-list">
+          <li>(1) 出る目の数の和が9になる確率</li>
+          <li>(2) 出る目の数の和が9にならない確率</li>
+        </ul>
+      </div>
+      <div class="hint-box">
+        <span class="hint-label">ヒント</span>
+        <p style="margin:0;">(1) たして9になる目の組を，大きいさいころの目が小さい順に書き出そう。<strong>(3, 6) と (6, 3) は別の出方</strong>として両方数えるよ！<br>
+        (2) <strong>1 － (1)の確率</strong> を使えば32通りを数えずにすぐ出せます。</p>
+      </div>
+      <div class="answer-box">
+        <span class="ans-label">解答・解説</span>
+        <p>目の出方は全部で 36通り。(3, 6) と (6, 3) は区別して数える。</p>
+        <table class="math-table" style="margin-bottom:10px;">
+          <tr><th>大＼小</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+          <tr><th>1</th><td>(1,1)</td><td>(1,2)</td><td>(1,3)</td><td>(1,4)</td><td>(1,5)</td><td>(1,6)</td></tr>
+          <tr><th>2</th><td>(2,1)</td><td>(2,2)</td><td>(2,3)</td><td>(2,4)</td><td>(2,5)</td><td>(2,6)</td></tr>
+          <tr><th>3</th><td>(3,1)</td><td>(3,2)</td><td>(3,3)</td><td>(3,4)</td><td>(3,5)</td><td class="hl-red">(3,6)</td></tr>
+          <tr><th>4</th><td>(4,1)</td><td>(4,2)</td><td>(4,3)</td><td>(4,4)</td><td class="hl-red">(4,5)</td><td>(4,6)</td></tr>
+          <tr><th>5</th><td>(5,1)</td><td>(5,2)</td><td>(5,3)</td><td class="hl-red">(5,4)</td><td>(5,5)</td><td>(5,6)</td></tr>
+          <tr><th>6</th><td>(6,1)</td><td>(6,2)</td><td class="hl-red">(6,3)</td><td>(6,4)</td><td>(6,5)</td><td>(6,6)</td></tr>
+        </table>
+        <p>(1) 目の数の和が9になるのは (3,6), (4,5), (5,4), (6,3) の <strong>4通り</strong>。<br>
+           よって確率は <span class="frac"><span class="num">4</span><span class="den">36</span></span> ＝ <span class="ans-val"><span class="frac"><span class="num">1</span><span class="den">9</span></span></span></p>
+        <p style="margin-bottom:0;">(2) 全体の 1 から「和が9になる確率」を引く：<br>
+           1 － <span class="frac"><span class="num">1</span><span class="den">9</span></span> ＝ <span class="ans-val"><span class="frac"><span class="num">8</span><span class="den">9</span></span></span></p>
+      </div>
+    </article>
+
+    <!-- 課題15 -->
+    <article class="task-card" id="task15">
+      <div class="task-head">
+        <div class="task-title-wrap">
+          <span class="task-badge">課題 15</span>
+          <span class="task-ref">例題 4</span>
+          <span class="task-subtitle">2枚のカードの組を取り出すときの確率</span>
+        </div>
+        <div class="card-actions">
+          <button class="hint-toggle-btn" onclick="toggleHint(this)">ヒントを見る</button>
+          <button class="ans-toggle-btn" onclick="toggleAnswer(this)">解答・解説を見る</button>
+        </div>
+      </div>
+      <div class="problem-body">
+        次の5枚のトランプのカードがあります。これらのカードを箱に入れて，そこから同時に2枚を取り出すとき，2枚が同じマークのカードである確率を求めなさい。
+        <div class="visual-box">
+          <div class="card-row">
+            <div class="trump-card heart"><span>♥</span><span>2</span></div>
+            <div class="trump-card heart"><span>♥</span><span>3</span></div>
+            <div class="trump-card heart"><span>♥</span><span>4</span></div>
+            <div class="trump-card club"><span>♣</span><span>5</span></div>
+            <div class="trump-card club"><span>♣</span><span>6</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hint-box">
+        <span class="hint-label">ヒント</span>
+        <p style="margin:0;">「<strong>同時に2枚</strong>」取り出すときは，課題6と同じ<strong>組み合わせ（順番を区別しない）</strong>で数えます！<br>
+        5枚から2枚選ぶ組み合わせは 4＋3＋2＋1＝10通り。そのうち「2枚とも♥」または「2枚とも♣」になる組を数えよう。</p>
+      </div>
+      <div class="answer-box">
+        <span class="ans-label">解答・解説</span>
+        <p>「同時に2枚」取り出すので，順序を区別しない組み合わせ（組）で数えると全部で <strong>10通り</strong>：</p>
+        <p>
+          ・♥2 と：<strong style="color:var(--red);">(♥2,♥3)，(♥2,♥4)</strong>，(♥2,♣5)，(♥2,♣6)<br>
+          ・♥3 と：<strong style="color:var(--red);">(♥3,♥4)</strong>，(♥3,♣5)，(♥3,♣6)<br>
+          ・♥4 と：(♥4,♣5)，(♥4,♣6)<br>
+          ・♣5 と：<strong style="color:var(--red);">(♣5,♣6)</strong>
+        </p>
+        <p style="margin-bottom:0;">2枚が同じマークになるのは 3＋1＝<strong>4通り</strong>。よって確率は <span class="frac"><span class="num">4</span><span class="den">10</span></span> ＝ <span class="ans-val"><span class="frac"><span class="num">2</span><span class="den">5</span></span></span></p>
+      </div>
+    </article>
+
+    <!-- 課題16 -->
+    <article class="task-card" id="task16">
+      <div class="task-head">
+        <div class="task-title-wrap">
+          <span class="task-badge">課題 16</span>
+          <span class="task-ref">問 7</span>
+          <span class="task-subtitle">2枚が異なるマークのカードである確率</span>
+        </div>
+        <div class="card-actions">
+          <button class="hint-toggle-btn" onclick="toggleHint(this)">ヒントを見る</button>
+          <button class="ans-toggle-btn" onclick="toggleAnswer(this)">解答・解説を見る</button>
+        </div>
+      </div>
+      <div class="problem-body">
+        例題4（課題15）で，2枚が異なるマークのカードである確率を求めなさい。
+      </div>
+      <div class="hint-box">
+        <span class="hint-label">ヒント</span>
+        <p style="margin:0;">「異なるマークである」とは，課題15で求めた<strong>「同じマークである」の反対（起こらない場合）</strong>です！<br>
+        全体の <strong>1</strong> から課題15の答えを引いてみよう。</p>
+      </div>
+      <div class="answer-box">
+        <span class="ans-label">解答・解説</span>
+        <p><strong>【解き方①】「1 － p」を使う</strong><br>
+           「異なるマーク」＝「同じマークでない」なので，全体 1 から例題4の確率を引く：<br>
+           1 － <span class="frac"><span class="num">2</span><span class="den">5</span></span> ＝ <span class="ans-val"><span class="frac"><span class="num">3</span><span class="den">5</span></span></span></p>
+        <p style="margin-bottom:0;"><strong>【解き方②】直接数える</strong><br>
+           全10通りのうち，ハートとクラブの組み合わせは 3×2＝6通り なので <span class="frac"><span class="num">6</span><span class="den">10</span></span> ＝ <span class="ans-val"><span class="frac"><span class="num">3</span><span class="den">5</span></span></span></p>
+      </div>
+    </article>
+  </section>
+
+</main>
+
+<script>
+  function toggleHint(btn) {
+    const card = btn.closest('.task-card');
+    const box = card.querySelector('.hint-box');
+    const isShown = box.classList.toggle('show');
+    btn.textContent = isShown ? 'ヒントを隠す' : 'ヒントを見る';
+  }
+
+  function toggleAnswer(btn) {
+    const card = btn.closest('.task-card');
+    const box = card.querySelector('.answer-box');
+    const isShown = box.classList.toggle('show');
+    btn.textContent = isShown ? '解答・解説を隠す' : '解答・解説を見る';
+  }
+
+  function toggleAllHints(show) {
+    document.querySelectorAll('.hint-box').forEach(box => {
+      box.classList.toggle('show', show);
+    });
+    document.querySelectorAll('.hint-toggle-btn').forEach(btn => {
+      btn.textContent = show ? 'ヒントを隠す' : 'ヒントを見る';
+    });
+  }
+
+  function toggleAllAnswers(show) {
+    document.querySelectorAll('.answer-box').forEach(box => {
+      box.classList.toggle('show', show);
+    });
+    document.querySelectorAll('.ans-toggle-btn').forEach(btn => {
+      btn.textContent = show ? '解答・解説を隠す' : '解答・解説を見る';
+    });
+  }
+
+  function hideAll() {
+    toggleAllHints(false);
+    toggleAllAnswers(false);
+  }
+</script>
+
+</body>
+</html>
