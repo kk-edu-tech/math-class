@@ -274,11 +274,45 @@
     details { display: block; }
     .back-to-top { display: none; }
   }
+
+  /* 課題一覧表へのナビゲーション */
+  .lesson-index-back {
+    max-width: 960px;
+    margin: 0 auto 12px;
+    padding: 0;
+    text-align: left;
+  }
+  .lesson-index-back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    min-height: 44px;
+    box-sizing: border-box;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-size: 0.95rem;
+    font-weight: bold;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  .lesson-index-back a:hover,
+  .lesson-index-back a:focus-visible {
+    background: #dbeafe;
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+  @media print {
+    .lesson-index-back { display: none !important; }
+  }
 </style>
 </head>
 <body id="top">
 <div class="container">
   <header>
+    <nav class="lesson-index-back" aria-label="課題一覧表への移動"><a href="./index.html"><span aria-hidden="true">←</span> 課題一覧表に戻る</a></nav>
     <span class="badge">中学校 2年 数学 ｜ 5章 図形の性質と証明（2節 平行四辺形）</span>
     <h1>2節「平行四辺形」演習問題シート</h1>
     <p>スライド「2節 平行四辺形 ①〜④」の学習のめあてと課題1〜課題10に対応した演習問題・ヒント・解説集です。</p>
